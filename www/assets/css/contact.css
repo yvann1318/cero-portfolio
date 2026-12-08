@@ -1,0 +1,225 @@
+.section--contact {
+    padding-inline: var(--space-sm);
+}
+
+/* Plaque gravée : double filet couleur os et équerres aux coins, sans couture. */
+.contact-card {
+    --ornate-rule: rgb(var(--rgb-bone) / 0.55);
+    --bracket: rgb(var(--rgb-bone) / 0.6);
+    /* Bordure des champs à ~3,3:1 sur les deux fonds : seuil 3:1 des composants d'interface (WCAG 1.4.11). */
+    --field-border: rgb(var(--rgb-bone) / 0.42);
+
+    position: relative;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 3.75rem) clamp(1.5rem, 6vw, 3.5rem);
+    background:
+        radial-gradient(120% 60% at 50% 0%, rgb(var(--rgb-bone) / 0.05), transparent 70%),
+        var(--color-bg-elevated);
+    border: 1px solid rgb(var(--rgb-bone) / 0.2);
+}
+
+.contact-card::before,
+.contact-card::after {
+    content: "";
+    position: absolute;
+    inset: 0.5rem;
+    pointer-events: none;
+}
+
+.contact-card::before {
+    border: 1px solid rgb(var(--rgb-bone) / 0.1);
+}
+
+.contact-card::after {
+    background:
+        linear-gradient(var(--bracket), var(--bracket)) 0 0 / 1.5rem 2px no-repeat,
+        linear-gradient(var(--bracket), var(--bracket)) 0 0 / 2px 1.5rem no-repeat,
+        linear-gradient(var(--bracket), var(--bracket)) 100% 0 / 1.5rem 2px no-repeat,
+        linear-gradient(var(--bracket), var(--bracket)) 100% 0 / 2px 1.5rem no-repeat,
+        linear-gradient(var(--bracket), var(--bracket)) 0 100% / 1.5rem 2px no-repeat,
+        linear-gradient(var(--bracket), var(--bracket)) 0 100% / 2px 1.5rem no-repeat,
+        linear-gradient(var(--bracket), var(--bracket)) 100% 100% / 1.5rem 2px no-repeat,
+        linear-gradient(var(--bracket), var(--bracket)) 100% 100% / 2px 1.5rem no-repeat;
+}
+
+.contact-card .ornate-title {
+    margin-bottom: var(--space-xs);
+}
+
+.contact-card__hint {
+    margin: 0 0 var(--space-md);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.contact-card .form-success,
+.contact-card .form-error {
+    margin: 0 0 var(--space-md);
+    padding: 0.75rem 1rem;
+    border: 1px solid currentColor;
+    text-align: center;
+}
+
+.contact-card .contact-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem var(--space-sm);
+    max-width: none;
+}
+
+.contact-card .form-field:not(.form-field--checkbox) > label {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.contact-card .contact-form input:not([type="checkbox"]),
+.contact-card .contact-form textarea {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    background: var(--color-bg);
+    border: 1px solid var(--field-border);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.contact-card .contact-form textarea {
+    min-height: 10rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.contact-card .contact-form ::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+.contact-card .contact-form input:not([type="checkbox"]):hover,
+.contact-card .contact-form textarea:hover {
+    border-color: rgb(var(--rgb-bone) / 0.65);
+}
+
+.contact-card .contact-form input:focus-visible,
+.contact-card .contact-form textarea:focus-visible {
+    border-color: var(--color-text);
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* :user-invalid n'apparaît qu'après une saisie ou un envoi, pas dès l'affichage. */
+.contact-card .contact-form :user-invalid {
+    border-color: var(--color-invalid);
+}
+
+.contact-card .country-select-display {
+    padding: 0.75rem 0.875rem;
+    background: var(--color-bg);
+    border-color: var(--field-border);
+}
+
+.contact-card .country-select-wrapper {
+    width: 6.5rem;
+}
+
+.contact-card .form-field--checkbox {
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.contact-card .form-field--checkbox input {
+    flex: 0 0 auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.2em 0 0;
+    accent-color: var(--color-text);
+}
+
+.contact-card .contact-form__submit {
+    justify-self: center;
+    min-width: 12rem;
+    margin-top: var(--space-xs);
+    padding: 0.9rem 2.5rem;
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+}
+
+.contact-card .contact-form__submit:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+    .section--contact {
+        padding-inline: var(--space-md);
+    }
+
+    .contact-card .contact-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-card .form-field--wide,
+    .contact-card .contact-form__submit {
+        grid-column: 1 / -1;
+    }
+}
+
+/*
+ * Apparition du contact (--p de scroll-scenes.js), volontairement calme : c'est l'endroit où l'on écrit.
+ * La plaque monte de l'ombre, ses équerres se resserrent et son filet intérieur se grave depuis le centre ;
+ * chaque champ monte et son cadre se grave de gauche à droite ; le bouton tombe comme un cachet de cire.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .has-scroll-scenes .contact-card.reveal {
+        animation: none;
+    }
+
+    .has-scroll-scenes .contact-card {
+        opacity: calc(0.2 + 0.8 * var(--p, 1));
+        transform: translateY(calc((1 - var(--p, 1)) * 3rem)) scale(calc(0.96 + 0.04 * var(--p, 1)));
+    }
+
+    .has-scroll-scenes .contact-card::after {
+        opacity: var(--p, 1);
+        transform: scale(calc(1.08 - 0.08 * var(--p, 1)));
+    }
+
+    .has-scroll-scenes .contact-card::before {
+        clip-path: inset(calc((1 - var(--p, 1)) * 50%));
+    }
+
+    .has-scroll-scenes .contact-form .form-field {
+        opacity: var(--p, 1);
+        transform: translateY(calc((1 - var(--p, 1)) * 1.5rem));
+    }
+
+    /* Marges négatives de 6px : le contour de focus (2px + 2px d'écart) n'est jamais rogné une fois gravé. */
+    .has-scroll-scenes .contact-form .form-field :is(input:not([type="checkbox"]), textarea, .country-select-wrapper) {
+        clip-path: inset(-6px calc((1 - var(--p, 1)) * 100% - 6px) -6px -6px);
+    }
+
+    .has-scroll-scenes .contact-form__submit {
+        opacity: var(--p, 1);
+        transform: scale(calc(1.6 - 0.6 * var(--p, 1))) rotate(calc((1 - var(--p, 1)) * -8deg));
+    }
+
+    /* Un champ ou le bouton atteint au clavier (ou touché sur téléphone) s'affiche aussitôt en entier. */
+    .has-scroll-scenes .contact-card:focus-within,
+    .has-scroll-scenes .contact-form .form-field:focus-within,
+    .has-scroll-scenes .contact-form__submit:focus-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .has-scroll-scenes .contact-form .form-field:focus-within :is(input, textarea, .country-select-wrapper) {
+        clip-path: none;
+    }
+}
+
+/* Drapeaux du sélecteur d'indicatif en niveaux de gris : le site est en noir et blanc, le pays reste lisible par son nom. */
+.contact-card .flag-icon {
+    filter: grayscale(1);
+}

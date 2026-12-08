@@ -1,0 +1,38 @@
+{% extends 'layout/admin.html.twig' %}
+{% import 'components/admin/icon.html.twig' as ui %}
+
+{% block title %}Présentation — Administration{% endblock %}
+
+{% block admin_content %}
+    <header class="admin-page-header">
+        <h1>Présentation</h1>
+        <p>
+            {% if page %}Dernière modification le {{ page.updatedAt|date_long }}.{% endif %}
+            <a href="/#presentation" target="_blank" rel="noopener">Voir sur le site<span class="sr-only"> (nouvel onglet)</span></a>
+        </p>
+    </header>
+
+    <div
+        id="editor-root"
+        data-save-url="/admin/presentation"
+        data-csrf-token="{{ csrfToken }}"
+        data-initial-content="{{ page ? page.contentHtml : '' }}"
+    ></div>
+
+    {% if page and page.hasPreviousVersion %}
+        <form
+            method="post"
+            action="/admin/presentation/annuler"
+            class="admin-section"
+            data-confirm="Revenir à la version enregistrée juste avant ? Le texte actuel sera remplacé."
+            data-confirm-label="Revenir en arrière"
+        >
+            <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+            <button type="submit" class="btn btn--ghost">{{ ui.icon('restore') }} Annuler la dernière modification</button>
+        </form>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('/assets/admin/editor/editor.js') }}" defer></script>
+{% endblock %}

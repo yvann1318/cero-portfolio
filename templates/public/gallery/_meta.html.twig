@@ -1,0 +1,9 @@
+<div
+    hidden
+    data-gallery-meta
+    data-total="{{ gallery.total }}"
+    data-shown="{{ gallery.shown }}"
+    data-remaining="{{ gallery.remaining }}"
+    data-next-href="{{ gallery.hasMore ? url('/?' ~ gallery.nextQuery ~ '#galerie') : '' }}"
+    data-next-fragment="{{ gallery.hasMore ? url('/galerie/pieces?' ~ gallery.nextQuery) : '' }}"
+></div>

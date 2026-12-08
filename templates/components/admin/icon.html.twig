@@ -1,0 +1,6 @@
+{# Icônes de www/assets/images/admin-icons.svg : décoratives, le texte voisin (ou un .sr-only) porte le sens. #}
+{% macro icon(name, class) %}
+    <svg class="admin-icon {{ class|default('') }}" aria-hidden="true" focusable="false">
+        <use href="{{ asset('/assets/images/admin-icons.svg') }}#{{ name }}"></use>
+    </svg>
+{% endmacro %}

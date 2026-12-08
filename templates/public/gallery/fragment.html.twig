@@ -1,0 +1,4 @@
+{% include 'public/gallery/_meta.html.twig' %}
+<ul>
+    {% include 'public/gallery/_items.html.twig' with {images: gallery.images} only %}
+</ul>

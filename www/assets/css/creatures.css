@@ -1,0 +1,135 @@
+/*
+ * Créatures du tatoueur derrière les boutons « Prendre rendez-vous » (creature-lure.html.twig), une par bouton.
+ * Le fond du bouton passe sur un ::before (z-index -1) pour que la créature (z-index -2) soit vraiment derrière lui.
+ * Les dessins sont coupés net en bas : la créature ne sort jamais assez pour montrer cette coupe, qui reste cachée
+ * derrière le bouton. Uniquement transform et opacity ; rien en mouvement réduit.
+ */
+.button-primary.has-lure,
+.button-primary.has-lure:hover {
+    background: none;
+}
+
+.has-lure {
+    position: relative;
+    isolation: isolate;
+}
+
+.has-lure::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+}
+
+.has-lure:hover::before,
+.has-lure:focus-visible::before {
+    background: var(--color-accent-hover);
+}
+
+.lure {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/*
+ * Presque deux fois la hauteur du bouton. Halo clair et dessin un peu éclairci : sans eux, les traits sombres se
+ * perdent dans le fond noir.
+ */
+.lure__creature {
+    position: absolute;
+    bottom: 5%;
+    height: 190%;
+    aspect-ratio: var(--ratio, 1);
+    background: center bottom / contain no-repeat;
+    opacity: 0;
+    filter: brightness(1.2) drop-shadow(0 0 0.4rem rgb(var(--rgb-bone) / 0.35));
+    transform-origin: 50% 100%;
+}
+
+.lure__creature--left {
+    left: 0;
+    transform: translate(10%, 0) rotate(6deg) scale(0.6);
+}
+
+.lure__creature--right {
+    right: 0;
+    transform: translate(-10%, 0) rotate(-6deg) scale(0.6);
+}
+
+/*
+ * En-tête : pas de place au-dessus (le haut de l'écran couperait la créature). Elle pend sous le bouton, à l'envers :
+ * dessin retourné, coupe en haut, toujours cachée derrière le bouton.
+ */
+.lure--hang .lure__creature {
+    top: 50%;
+    bottom: auto;
+    transform-origin: 50% 50%;
+}
+
+.lure--hang .lure__creature--left {
+    left: 10%;
+    transform: translateY(-30%) scale(0.6, -0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .lure__creature {
+        transition:
+            transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1),
+            opacity 180ms ease-out;
+    }
+}
+
+/*
+ * Apparition : la créature monte par le coin du bouton, assez pour montrer sa tête, pas assez pour montrer sa coupe.
+ * Survol à la souris seulement (sur tactile, il resterait affiché après le tap) ; focus clavier partout.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+        .has-lure:hover .lure__creature {
+            opacity: 1;
+        }
+
+        .has-lure:hover .lure__creature--left {
+            transform: translate(-12%, -42%) rotate(-12deg) scale(1);
+        }
+
+        .has-lure:hover .lure__creature--right {
+            transform: translate(12%, -42%) rotate(12deg) scale(1);
+        }
+
+        .has-lure:hover .lure--hang .lure__creature--left {
+            transform: translateY(8%) rotate(-4deg) scale(1, -1);
+        }
+    }
+
+    .has-lure:focus-visible .lure__creature {
+        opacity: 1;
+    }
+
+    .has-lure:focus-visible .lure__creature--left {
+        transform: translate(-12%, -42%) rotate(-12deg) scale(1);
+    }
+
+    .has-lure:focus-visible .lure__creature--right {
+        transform: translate(12%, -42%) rotate(12deg) scale(1);
+    }
+
+    .has-lure:focus-visible .lure--hang .lure__creature--left {
+        transform: translateY(8%) rotate(-4deg) scale(1, -1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lure {
+        display: none;
+    }
+}
+
+/* La phrase d'accroche passe devant : le lapin qui monte surgit derrière elle sans la masquer. */
+.hero__tagline {
+    position: relative;
+    z-index: 1;
+}

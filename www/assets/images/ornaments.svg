@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ink-bars" viewBox="0 0 132 10">
+    <rect x="0" y="1" width="12" height="8"/>
+    <rect x="17" y="0" width="3" height="10"/>
+    <rect x="28" y="2" width="17" height="7"/>
+    <rect x="49" y="1" width="4" height="9"/>
+    <rect x="65" y="0" width="16" height="8"/>
+    <rect x="85" y="2" width="2" height="8"/>
+    <rect x="98" y="1" width="18" height="9"/>
+    <rect x="121" y="2" width="11" height="7"/>
+  </symbol>
+  <symbol id="eye" viewBox="44 27 272 219">
+    <path d="M49.4,140.4 L54.8,137.2 L57.9,132.1 L62.2,128.7 L67.9,125.2 L71.7,122.2 L75.5,119.7 L81.1,117.2 L83.5,113.6 L88.2,112.3 L94.1,109.6 L98.4,107.0 L103.1,104.9 L105.7,102.8 L110.6,100.5 L115.2,97.8 L119.0,96.0 L123.2,93.6 L128.8,93.7 L133.5,92.0 L136.8,90.8 L140.1,89.5 L145.2,87.2 L149.0,87.1 L153.4,86.1 L158.6,85.3 L161.8,85.0 L166.4,83.9 L170.6,83.9 L174.6,84.4 L181.1,83.7 L184.9,85.1 L187.6,83.4 L193.7,85.4 L197.7,84.2 L201.5,86.4 L206.9,87.0 L209.6,87.9 L214.4,88.5 L218.1,90.2 L223.6,90.8 L227.0,91.8 L232.2,93.2 L236.0,95.1 L240.3,95.7 L244.2,98.4 L248.4,99.3 L252.6,102.3 L258.1,104.3 L261.2,106.3 L266.3,107.9 L269.8,112.6 L274.4,113.6 L279.1,117.1 L283.0,119.8 L288.0,123.7 L291.5,125.7 L297.0,130.5 L301.4,132.7 L306.1,135.8 L308.9,140.0 L311.0,140.6 L305.1,143.3 L302.2,145.1 L297.2,148.0 L292.1,150.4 L287.6,153.1 L282.9,155.6 L278.7,158.8 L275.6,159.1 L271.7,161.7 L266.6,164.6 L261.9,165.8 L257.8,167.3 L254.5,168.9 L258.3,169.5 C258.3,196.8 253.4,217.5 249.3,217.5 C245.3,217.5 240.3,196.8 240.3,169.5 L245.8,172.3 L240.2,174.1 L235.2,174.8 L231.7,176.8 L228.6,179.3 L222.2,179.2 L218.1,180.8 L214.2,181.8 L210.4,180.7 L204.8,181.6 L202.5,181.9 L197.3,182.9 L200.0,181.6 C200.0,200.1 196.2,213.6 193.0,213.6 C189.9,213.6 186.0,200.1 186.0,181.6 L188.3,184.5 L183.6,184.5 L180.4,185.0 L175.7,185.0 L171.2,184.0 L167.3,184.4 L163.6,182.3 L157.5,182.9 L154.7,182.3 L149.2,182.7 L144.8,179.9 L139.9,178.9 L147.7,177.1 C147.7,213.2 141.6,241.1 136.7,241.1 C131.7,241.1 125.7,213.2 125.7,177.1 L132.9,177.1 L128.5,177.8 L124.9,176.5 L119.2,174.7 L115.8,173.5 L110.2,172.1 L105.4,169.4 L103.2,168.1 L97.1,167.0 L93.2,163.3 L87.9,161.9 L84.3,161.4 L79.7,159.0 L76.8,155.6 L72.9,154.1 L67.3,150.4 L62.9,149.3 L58.8,144.9 L54.0,142.8 L49.3,140.2 Z" fill="#d9d2c5"/>
+    <circle cx="180" cy="132" r="50.5" fill="none" stroke="#77716a" stroke-width="8"/>
+    <circle cx="180" cy="132" r="48" fill="#0b0a0a"/>
+    <path d="M203.4,132.0 L203.1,134.0 L203.0,136.1 L201.6,137.8 L201.1,139.7 L200.4,141.5 L200.5,143.8 L198.9,145.2 L197.3,146.5 L196.6,148.6 L194.4,149.1 L193.6,151.4 L191.4,151.7 L189.6,152.6 L187.8,153.3 L185.8,153.6 L184.1,155.4 L182.1,155.6 L180.0,154.5 L177.9,155.5 L175.9,155.3 L174.2,153.8 L172.2,153.5 L170.5,152.5 L168.6,151.8 L166.6,151.2 L164.8,150.1 L163.4,148.6 L162.9,146.4 L160.6,145.6 L160.3,143.4 L159.7,141.5 L158.3,139.9 L157.9,137.9 L157.3,136.0 L156.5,134.1 L157.4,132.0 L156.7,130.0 L156.7,127.9 L158.2,126.2 L158.4,124.2 L159.3,122.3 L159.5,120.1 L161.5,119.1 L162.3,117.2 L164.0,116.0 L165.2,114.3 L166.8,113.2 L168.7,112.4 L170.2,111.0 L172.4,111.0 L174.1,110.1 L176.1,109.8 L178.0,109.3 L180.0,108.3 L182.0,109.2 L184.0,109.2 L185.9,110.0 L188.1,109.8 L189.8,111.0 L191.5,112.1 L193.5,112.8 L194.7,114.4 L196.0,116.0 L197.5,117.3 L199.3,118.5 L199.4,120.8 L201.1,122.2 L202.0,124.0 L201.7,126.2 L203.4,127.9 L203.2,130.0 L203.0,132.0 Z" fill="none" stroke="#d9d2c5" stroke-width="8"/>
+    <path d="M49.4,140.4 L54.8,137.2 L57.9,132.1 L62.2,128.7 L67.9,125.2 L71.7,122.2 L75.5,119.7 L81.1,117.2 L83.5,113.6 L88.2,112.3 L94.1,109.6 L98.4,107.0 L103.1,104.9 L105.7,102.8 L110.6,100.5 L115.2,97.8 L119.0,96.0 L123.2,93.6 L128.8,93.7 L133.5,92.0 L136.8,90.8 L140.1,89.5 L145.2,87.2 L149.0,87.1 L153.4,86.1 L158.6,85.3 L161.8,85.0 L166.4,83.9 L170.6,83.9 L174.6,84.4 L181.1,83.7 L184.9,85.1 L187.6,83.4 L193.7,85.4 L197.7,84.2 L201.5,86.4 L206.9,87.0 L209.6,87.9 L214.4,88.5 L218.1,90.2 L223.6,90.8 L227.0,91.8 L232.2,93.2 L236.0,95.1 L240.3,95.7 L244.2,98.4 L248.4,99.3 L252.6,102.3 L258.1,104.3 L261.2,106.3 L266.3,107.9 L269.8,112.6 L274.4,113.6 L279.1,117.1 L283.0,119.8 L288.0,123.7 L291.5,125.7 L297.0,130.5 L301.4,132.7 L306.1,135.8 L308.9,140.0 L311.0,140.6 L305.1,143.3 L302.2,145.1 L297.2,148.0 L292.1,150.4 L287.6,153.1 L282.9,155.6 L278.7,158.8 L275.6,159.1 L271.7,161.7 L266.6,164.6 L261.9,165.8 L257.8,167.3 L254.5,168.9 L258.3,169.5 C258.3,196.8 253.4,217.5 249.3,217.5 C245.3,217.5 240.3,196.8 240.3,169.5 L245.8,172.3 L240.2,174.1 L235.2,174.8 L231.7,176.8 L228.6,179.3 L222.2,179.2 L218.1,180.8 L214.2,181.8 L210.4,180.7 L204.8,181.6 L202.5,181.9 L197.3,182.9 L200.0,181.6 C200.0,200.1 196.2,213.6 193.0,213.6 C189.9,213.6 186.0,200.1 186.0,181.6 L188.3,184.5 L183.6,184.5 L180.4,185.0 L175.7,185.0 L171.2,184.0 L167.3,184.4 L163.6,182.3 L157.5,182.9 L154.7,182.3 L149.2,182.7 L144.8,179.9 L139.9,178.9 L147.7,177.1 C147.7,213.2 141.6,241.1 136.7,241.1 C131.7,241.1 125.7,213.2 125.7,177.1 L132.9,177.1 L128.5,177.8 L124.9,176.5 L119.2,174.7 L115.8,173.5 L110.2,172.1 L105.4,169.4 L103.2,168.1 L97.1,167.0 L93.2,163.3 L87.9,161.9 L84.3,161.4 L79.7,159.0 L76.8,155.6 L72.9,154.1 L67.3,150.4 L62.9,149.3 L58.8,144.9 L54.0,142.8 L49.3,140.2 Z" fill="none" stroke="#0b0a0a" stroke-width="12" stroke-linejoin="round"/>
+    <g><g transform="translate(91.6,115.9) rotate(-29.5)"><path d="M-3.2,0 L-2.4,-44.7 L2.4,-44.7 L3.2,0 L0,9 Z" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5" stroke-linejoin="round"/><rect x="-10" y="-50.7" width="20" height="6" rx="0.8" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5"/></g><g transform="translate(125.4,99.9) rotate(-18.1)"><path d="M-3.2,0 L-2.4,-48.1 L2.4,-48.1 L3.2,0 L0,9 Z" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5" stroke-linejoin="round"/><rect x="-10" y="-54.1" width="20" height="6" rx="0.8" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5"/></g><g transform="translate(159.2,91.4) rotate(-0.6)"><path d="M-3.2,0 L-2.4,-54.2 L2.4,-54.2 L3.2,0 L0,9 Z" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5" stroke-linejoin="round"/><rect x="-10" y="-60.2" width="20" height="6" rx="0.8" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5"/></g><g transform="translate(193.0,90.6) rotate(1.3)"><path d="M-3.2,0 L-2.4,-54.2 L2.4,-54.2 L3.2,0 L0,9 Z" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5" stroke-linejoin="round"/><rect x="-10" y="-60.2" width="20" height="6" rx="0.8" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5"/></g><g transform="translate(226.8,97.3) rotate(22.4)"><path d="M-3.2,0 L-2.4,-50.7 L2.4,-50.7 L3.2,0 L0,9 Z" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5" stroke-linejoin="round"/><rect x="-10" y="-56.7" width="20" height="6" rx="0.8" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5"/></g><g transform="translate(260.6,111.5) rotate(33.2)"><path d="M-3.2,0 L-2.4,-44.5 L2.4,-44.5 L3.2,0 L0,9 Z" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5" stroke-linejoin="round"/><rect x="-10" y="-50.5" width="20" height="6" rx="0.8" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="5"/></g></g>
+    <path d="M78,152 C81,170 79,186 76,200 C73,206 69,200 71,192 C73,180 74,166 78,152 Z" fill="#77716a" stroke="#0b0a0a" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="arrow-left" viewBox="0 0 24 24">
+    <path d="M15 5.5 8.5 12l6.5 6.5" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"/>
+  </symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24">
+    <path d="m9 5.5 6.5 6.5L9 18.5" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"/>
+  </symbol>
+  <!-- Séparateur « clous plantés » (nail-divider.html.twig) et cadre de la présentation, en noir et blanc : os et encre. -->
+  <!-- Clous forgés à tête plate, comme ceux plantés dans les créatures du tatoueur. Pointe vers le bas, tête en haut. -->
+  <symbol id="nail" viewBox="-10 0 20 62">
+    <path d="M-2.8 5 L2.8 5 L1.5 50 L0 60 L-1.5 50 Z" fill="#e8e2d6" stroke="#0b0a0a" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M-0.6 9 V47" fill="none" stroke="#0b0a0a" stroke-width="0.8"/>
+    <rect x="-9" y="0.5" width="18" height="5.5" rx="1" fill="#e8e2d6" stroke="#0b0a0a" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="nail-dark" viewBox="-10 0 20 62">
+    <path d="M-2.8 5 L2.8 5 L1.5 50 L0 60 L-1.5 50 Z" fill="#0b0a0a" stroke="#e8e2d6" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M1 9 V46" fill="none" stroke="#e8e2d6" stroke-width="0.7" opacity="0.6"/>
+    <rect x="-9" y="0.5" width="18" height="5.5" rx="1" fill="#0b0a0a" stroke="#e8e2d6" stroke-width="1.3"/>
+    <path d="M-6 2.6 H5" fill="none" stroke="#e8e2d6" stroke-width="0.7" opacity="0.6"/>
+  </symbol>
+  <symbol id="cross-inverted" viewBox="-14 0 28 70">
+    <path d="M-3 2 H3 V44 H12 V50 H3 V68 H-3 V50 H-12 V44 H-3 Z" fill="#d9d2c5" stroke="#0b0a0a" stroke-width="2.2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cross-inverted-dark" viewBox="-14 0 28 70">
+    <path d="M-3 2 H3 V44 H12 V50 H3 V68 H-3 V50 H-12 V44 H-3 Z" fill="#0b0a0a" stroke="#d9d2c5" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ink-drop" viewBox="-4 -1 8 11">
+    <path d="M0 0C3 5 3 9 0 9C-3 9 -3 5 0 0Z" fill="#0b0a0a" stroke="#d9d2c5" stroke-width="1.2"/>
+  </symbol>
+</svg>

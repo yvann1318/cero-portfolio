@@ -1,0 +1,52 @@
+{% extends 'layout/public.html.twig' %}
+
+{% block title %}{{ 'Laisser un avis — %brand%, tatoueur à %region%'|t({'%brand%': site.brand, '%region%': site.region}) }}{% endblock %}
+
+{% block meta_description %}{{ 'Vous vous êtes fait tatouer par %name% à %region% ? Partagez votre expérience : chaque avis est publié après modération.'|t({'%name%': site.name, '%region%': site.region}) }}{% endblock %}
+
+{% block meta %}
+    <link rel="canonical" href="{{ site.url }}{{ url('/avis') }}">
+{% endblock %}
+
+{% set nav_current = 'avis' %}
+
+{% block content %}
+    <section class="section">
+        <h1>{{ 'Laisser un avis'|t }}</h1>
+        <p>{{ 'Tous les avis sont publiés, positifs comme négatifs, sauf ceux qui sont injurieux, hors sujet ou manifestement faux.'|t }}</p>
+
+        {% if avisStatus == "merci" %}
+            <p class="form-success">{{ 'Merci pour votre avis ! Il sera visible après validation.'|t }}</p>
+        {% elseif avisStatus == "limite" %}
+            <p class="form-error" role="alert">{{ 'Vous avez déjà laissé un avis récemment : un seul avis par personne est accepté sur 30 jours.'|t }}</p>
+        {% elseif avisStatus == "erreur" %}
+            <p class="form-error" role="alert">{{ "Votre avis n'a pas pu être envoyé : vérifiez que votre prénom, votre avis et la case de consentement sont bien remplis."|t }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url('/avis') }}" class="contact-form">
+            <input type="hidden" name="csrf_token" value="{{ avisCsrfToken }}">
+
+            <div class="form-field form-field--honeypot" aria-hidden="true">
+                <label for="avis_website">{{ 'Site web (ne pas remplir)'|t }}</label>
+                <input type="text" id="avis_website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-field">
+                <label for="author_name">{{ 'Prénom ou pseudo'|t }}</label>
+                <input type="text" id="author_name" name="author_name" required maxlength="100">
+            </div>
+
+            <div class="form-field">
+                <label for="body">{{ 'Votre avis'|t }}</label>
+                <textarea id="body" name="body" rows="6" required maxlength="2000"></textarea>
+            </div>
+
+            <div class="form-field form-field--checkbox">
+                <input type="checkbox" id="avis_consent" name="consent" required>
+                <label for="avis_consent">{{ "J'accepte que mon prénom ou pseudo et mon avis soient publiés sur ce site après modération, conformément à la"|t }} <a href="{{ url('/politique-de-confidentialite') }}">{{ 'politique de confidentialité'|t }}</a>{{ '. Je peux en demander le retrait à tout moment.'|t }}</label>
+            </div>
+
+            <button type="submit" class="button-primary">{{ 'Envoyer mon avis'|t }}</button>
+        </form>
+    </section>
+{% endblock %}

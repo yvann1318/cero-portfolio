@@ -1,0 +1,8 @@
+<article class="review-card">
+    <span class="review-card__mark" aria-hidden="true">“</span>
+    <p class="review-card__body">{{ review.body|nl2br }}</p>
+    <footer class="review-card__meta">
+        <span class="review-card__author">{{ review.authorName }}</span>
+        <time class="review-card__date" datetime="{{ review.submittedAt|date('Y-m-d') }}">{{ review.submittedAt|month_year }}</time>
+    </footer>
+</article>

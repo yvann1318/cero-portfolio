@@ -1,0 +1,1327 @@
+/* Back-office : pensé d'abord pour le téléphone (tatoueur souvent en déplacement). */
+.admin {
+    --tabbar-height: 4rem;
+    --topbar-height: 3.5rem;
+    --sidebar-width: 14rem;
+    --admin-surface: var(--color-bg-elevated);
+    --admin-line: var(--color-border);
+    --admin-raised: #1c1b19;
+
+    padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+    background-image: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.admin main {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-sm) var(--space-lg);
+}
+
+.admin h1,
+.admin h2 {
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.admin-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+/* ---------- Barre du haut ---------- */
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    min-height: var(--topbar-height);
+    padding: env(safe-area-inset-top) var(--space-2xs) 0 var(--space-sm);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    text-decoration: none;
+}
+
+.admin-topbar__brand small {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+}
+
+.admin-topbar__eye {
+    width: 2rem;
+    aspect-ratio: 272 / 219;
+}
+
+.admin-topbar__actions {
+    display: flex;
+    align-items: center;
+}
+
+.admin-topbar__actions form {
+    margin: 0;
+}
+
+.admin-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 var(--space-xs);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-icon-button:hover {
+    color: var(--color-text);
+}
+
+/* Libellés cachés sur téléphone : l'icône suffit, le texte reste lu par les lecteurs d'écran. */
+.admin-icon-button__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* ---------- Barre d'onglets (bas d'écran sur téléphone) ---------- */
+.admin-tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-header);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: rgb(var(--rgb-ink) / 0.97);
+    border-top: 1px solid var(--admin-line);
+}
+
+.admin-tabbar ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    height: var(--tabbar-height);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    text-decoration: none;
+}
+
+.admin-tab[aria-current] {
+    color: var(--color-text);
+}
+
+.admin-tab[aria-current]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2rem;
+    height: 2px;
+    background: var(--color-ornament);
+    translate: -50% 0;
+}
+
+.admin-tab__badge {
+    position: absolute;
+    top: 0.4rem;
+    left: calc(50% + 0.35rem);
+    display: grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--color-ornament);
+    /* Encre sur cendre : 9,9:1. */
+    color: var(--color-on-accent);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.admin a:focus-visible,
+.admin button:focus-visible,
+.admin summary:focus-visible,
+.admin input:focus-visible,
+.admin textarea:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* ---------- En-têtes de page et sections ---------- */
+.admin-page-header {
+    display: grid;
+    gap: var(--space-2xs);
+    margin-bottom: var(--space-md);
+}
+
+.admin-page-header h1 {
+    font-size: clamp(2rem, 1.6rem + 2vw, 2.75rem);
+    line-height: 1;
+}
+
+.admin-page-header p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.admin-section {
+    display: grid;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+
+.admin-section__title {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    font-size: 1.5rem;
+}
+
+.admin-section__count {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+}
+
+.admin-hint {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+/* ---------- Cartes ---------- */
+.admin-card {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-line);
+    border-radius: var(--radius-md);
+}
+
+.admin-card > p {
+    margin: 0;
+}
+
+.admin-empty {
+    padding: var(--space-md) var(--space-sm);
+    border: 1px dashed var(--admin-line);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+/* ---------- Boutons (Inter : plus lisible que Pirata One pour des libellés d'action) ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn--primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.btn--primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-text);
+}
+
+.btn--ghost {
+    background: transparent;
+    border-color: rgb(var(--rgb-bone) / 0.35);
+    color: var(--color-text);
+}
+
+.btn--ghost:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+}
+
+.btn--danger {
+    background: transparent;
+    border-color: rgb(var(--rgb-error) / 0.45);
+    color: var(--color-error);
+}
+
+.btn--danger:hover {
+    background: rgb(var(--rgb-error) / 0.08);
+    color: var(--color-error);
+}
+
+.btn--block {
+    width: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.btn .admin-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.admin-actions > * {
+    flex: 1 1 8rem;
+}
+
+.admin-actions form {
+    display: flex;
+    margin: 0;
+}
+
+.admin-actions form .btn {
+    flex: 1;
+}
+
+/* ---------- Champs : 16 px minimum, sinon iOS zoome sur la page au toucher ---------- */
+.admin-field {
+    display: grid;
+    gap: var(--space-2xs);
+}
+
+.admin-field label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.admin-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--color-bg);
+    border: 1px solid rgb(var(--rgb-bone) / 0.42);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1rem;
+}
+
+/* ---------- Message de confirmation (au-dessus de la barre d'onglets) ---------- */
+.admin-toast {
+    position: fixed;
+    right: var(--space-sm);
+    bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--space-sm));
+    left: var(--space-sm);
+    z-index: var(--z-overlay);
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.admin-toast[hidden] {
+    display: none;
+}
+
+.admin-toast__text {
+    max-width: 32rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--admin-raised);
+    border: 1px solid var(--admin-line);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    pointer-events: auto;
+}
+
+.admin-toast__text--success {
+    border-left: 3px solid var(--color-success);
+}
+
+.admin-toast__text--error {
+    border-left: 3px solid var(--color-error);
+}
+
+/* ---------- Fenêtre de confirmation ---------- */
+.admin-dialog {
+    width: min(26rem, calc(100% - 2rem));
+    padding: 0;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-line);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+}
+
+.admin-dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+}
+
+.admin-dialog__body {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: var(--space-md) var(--space-sm) var(--space-sm);
+}
+
+.admin-dialog__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.admin-dialog__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+}
+
+/* ---------- Connexion ---------- */
+.admin--login {
+    padding-bottom: 0;
+}
+
+.admin--login main {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    max-width: none;
+    padding: var(--space-md) var(--space-sm);
+}
+
+.login-card {
+    display: grid;
+    gap: var(--space-md);
+    width: min(24rem, 100%);
+}
+
+.login-card__brand {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    text-align: center;
+}
+
+.login-card__eye {
+    width: 3.5rem;
+    aspect-ratio: 272 / 219;
+}
+
+.login-card__brand h1 {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.login-card__brand p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.login-card form {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field .admin-input {
+    padding-right: 3.25rem;
+}
+
+.password-field__toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+}
+
+.admin-alert {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(var(--rgb-error) / 0.45);
+    border-radius: var(--radius-sm);
+    background: rgb(var(--rgb-error) / 0.08);
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+}
+
+/* ---------- Tableau de bord ---------- */
+.dashboard-grid {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.dashboard-card__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.dashboard-card__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.dashboard-card__value small {
+    margin-left: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+}
+
+.dashboard-card--highlight {
+    border-color: rgb(var(--rgb-graphite) / 0.9);
+    background: linear-gradient(160deg, rgb(var(--rgb-graphite) / 0.25), var(--admin-surface) 60%);
+}
+
+.dashboard-reminder {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: flex-start;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+.dashboard-steps {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+/* Un seul toucher sélectionne toute la recherche, prête à copier dans Gmail. */
+.dashboard-steps code {
+    padding: 0.1rem 0.35rem;
+    background: var(--color-bg);
+    border: 1px solid var(--admin-line);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+/* ---------- Avis ---------- */
+.admin-tabs {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0.25rem;
+    margin: 0 0 var(--space-sm);
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    background: var(--admin-surface);
+    list-style: none;
+}
+
+.admin-tabs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-tabs a[aria-current] {
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.admin-tabs__count {
+    min-width: 1.4rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: 999px;
+    background: rgb(var(--rgb-bone) / 0.12);
+    font-size: var(--font-size-xs);
+    text-align: center;
+}
+
+.review-admin {
+    gap: var(--space-sm);
+}
+
+.review-admin__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-sm);
+}
+
+.review-admin__author {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+}
+
+.review-admin__date {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.review-admin__body {
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.review-list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- Galerie : import ---------- */
+[data-upload-form] {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+}
+
+.dropzone {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-sm);
+    border: 2px dashed rgb(var(--rgb-bone) / 0.3);
+    border-radius: var(--radius-md);
+    background: var(--admin-surface);
+    text-align: center;
+    cursor: pointer;
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+    border-color: var(--color-ornament);
+    background: rgb(var(--rgb-graphite) / 0.15);
+}
+
+.dropzone:focus-within {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* Le vrai champ fichier couvre la zone : un toucher ouvre la photothèque du téléphone. */
+.dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.dropzone .admin-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-ornament);
+}
+
+.dropzone__title {
+    font-weight: 600;
+}
+
+.upload-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.upload-list:empty {
+    display: none;
+}
+
+/* ---------- Choix de la catégorie : cartes (catégorie) et pastilles (sous-catégorie), boutons radio natifs ---------- */
+.choice-group {
+    display: grid;
+    gap: var(--space-xs);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.choice-group__legend {
+    margin-bottom: var(--space-2xs);
+    padding: 0;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.choice-group__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.choice {
+    position: relative;
+    flex: 1 1 9rem;
+}
+
+.choice[hidden] {
+    display: none;
+}
+
+/* Le vrai bouton radio reste par-dessus, invisible : clic, clavier, lecteur d'écran et « champ obligatoire » natifs. */
+.choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.choice__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgb(var(--rgb-bone) / 0.3);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Catégorie : grande carte au titre gothique, filet intérieur comme les planches de flash du site. */
+.choice--large .choice__label {
+    position: relative;
+    min-height: 5rem;
+    border-radius: var(--radius-md);
+    background: linear-gradient(160deg, rgb(var(--rgb-graphite) / 0.35), var(--color-bg) 70%);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+.choice--large .choice__label::after {
+    content: "";
+    position: absolute;
+    inset: 0.35rem;
+    border: 1px solid rgb(var(--rgb-bone) / 0.12);
+    border-radius: calc(var(--radius-md) - 0.3rem);
+    pointer-events: none;
+}
+
+.choice:hover .choice__label {
+    border-color: rgb(var(--rgb-bone) / 0.65);
+    color: var(--color-text);
+}
+
+/* Coché : fond os, texte encre et coche, repérable sans la couleur seule. */
+.choice input:checked + .choice__label {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.choice input:checked + .choice__label::before {
+    content: "✓";
+    font-family: var(--font-body);
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+.choice--large input:checked + .choice__label::after {
+    border-color: rgb(var(--rgb-ink) / 0.25);
+}
+
+.choice input:focus-visible + .choice__label {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .choice__label {
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.15s ease;
+    }
+
+    .choice input:active + .choice__label {
+        transform: scale(0.97);
+    }
+
+    /* Les sous-catégories de la catégorie cochée apparaissent en fondu. */
+    .choice {
+        transition: opacity 0.35s ease, translate 0.35s ease;
+    }
+
+    @starting-style {
+        .choice {
+            opacity: 0;
+            translate: 0 0.35rem;
+        }
+    }
+}
+
+.upload-item {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    font-size: var(--font-size-xs);
+}
+
+.upload-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    object-fit: cover;
+}
+
+.upload-item__status {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.upload-item[data-state="sending"] img {
+    opacity: 0.5;
+}
+
+.upload-item[data-state="done"] .upload-item__status {
+    color: var(--color-success);
+}
+
+.upload-item[data-state="error"] .upload-item__status {
+    color: var(--color-error);
+    white-space: normal;
+}
+
+/* ---------- Galerie : photos en ligne (îlot React) ---------- */
+.dnd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dnd-item {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border: 1px solid var(--admin-line);
+    border-radius: var(--radius-md);
+    background: var(--admin-surface);
+    touch-action: manipulation;
+}
+
+.dnd-item.is-dragging {
+    border-color: var(--color-ornament);
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.6);
+}
+
+.dnd-handle {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    cursor: grab;
+    touch-action: none;
+}
+
+.dnd-handle img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.dnd-handle__position {
+    position: absolute;
+    top: 0.35rem;
+    left: 0.35rem;
+    min-width: 1.5rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 999px;
+    background: rgb(var(--rgb-ink) / 0.8);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+}
+
+.dnd-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.dnd-controls button {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: rgb(var(--rgb-bone) / 0.06);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.dnd-controls button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.dnd-controls .dnd-controls__trash {
+    color: var(--color-error);
+}
+
+/* Catégorie de la photo : intitulé (catégorie) puis liste compacte (sous-catégorie), sous les boutons. */
+.dnd-category {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 0.35rem;
+}
+
+.dnd-category__group {
+    padding-left: 0.8rem;
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Chevron dessiné en CSS : la CSP refuse les images data:. */
+.dnd-category select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 1.75rem 0 0.75rem;
+    border: 1px solid rgb(var(--rgb-bone) / 0.3);
+    border-radius: 999px;
+    background:
+        linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%) right 1.05rem center / 0.35rem 0.35rem no-repeat,
+        linear-gradient(-45deg, transparent 50%, var(--color-text-muted) 50%) right 0.7rem center / 0.35rem 0.35rem no-repeat,
+        var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+}
+
+.dnd-category select:hover {
+    border-color: rgb(var(--rgb-bone) / 0.65);
+}
+
+.dnd-category select:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* Liste ouverte (Chrome, Firefox) : options sur fond sombre plutôt que le blanc du système. */
+.dnd-category option,
+.dnd-category optgroup {
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dnd-category select {
+        transition: border-color 0.3s ease;
+    }
+}
+
+.admin-snackbar {
+    position: fixed;
+    right: var(--space-sm);
+    bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--space-sm));
+    left: var(--space-sm);
+    z-index: var(--z-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border: 1px solid var(--admin-line);
+    border-radius: var(--radius-sm);
+    background: var(--admin-raised);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+    font-size: var(--font-size-sm);
+}
+
+/* ---------- Galerie : corbeille repliable ---------- */
+.admin-trash summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.admin-trash summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-trash summary::after {
+    content: "+";
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.admin-trash[open] summary::after {
+    content: "−";
+}
+
+.trash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: var(--space-xs);
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.trash-item {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.trash-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.trash-item form {
+    display: grid;
+    margin: 0;
+}
+
+/* ---------- Présentation : éditeur ---------- */
+.editor {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+/* Barre d'outils collée sous la barre du haut : toujours à portée pendant la saisie. */
+.editor-toolbar {
+    position: sticky;
+    top: var(--topbar-height);
+    z-index: 2;
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.35rem;
+    overflow-x: auto;
+    border: 1px solid var(--admin-line);
+    border-radius: var(--radius-md);
+    background: var(--admin-surface);
+}
+
+.editor-toolbar button {
+    flex: 0 0 auto;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    cursor: pointer;
+}
+
+.editor-toolbar button.is-active {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.editor-toolbar__separator {
+    flex: 0 0 1px;
+    margin: 0.4rem 0.15rem;
+    background: var(--admin-line);
+}
+
+.editor-content .tiptap {
+    min-height: 50svh;
+    padding: var(--space-sm);
+    border: 1px solid rgb(var(--rgb-bone) / 0.3);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+}
+
+.editor-content .tiptap:focus {
+    border-color: var(--color-text);
+    outline: none;
+}
+
+.editor-content .tiptap a {
+    color: var(--color-link-hover);
+}
+
+/* Barre d'enregistrement collée au-dessus des onglets : le bouton reste visible sans remonter. */
+.editor-savebar {
+    position: sticky;
+    bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin: 0 calc(-1 * var(--space-sm));
+    padding: var(--space-xs) var(--space-sm);
+    border-top: 1px solid var(--admin-line);
+    background: rgb(var(--rgb-ink) / 0.97);
+}
+
+.editor-savebar__status {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.editor-savebar__status--dirty {
+    color: var(--color-text);
+}
+
+.editor-savebar__status--error {
+    color: var(--color-error);
+}
+
+.link-dialog form {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: var(--space-md) var(--space-sm) var(--space-sm);
+}
+
+/* ---------- Grand écran : la barre d'onglets devient une barre latérale ---------- */
+@media (min-width: 64rem) {
+    .admin {
+        padding-bottom: 0;
+    }
+
+    .admin main {
+        max-width: calc(var(--sidebar-width) + 56rem);
+        margin: 0;
+        padding: var(--space-lg) var(--space-lg) var(--space-xl) calc(var(--sidebar-width) + var(--space-lg));
+    }
+
+    .admin--login main {
+        max-width: none;
+        padding: var(--space-md);
+    }
+
+    .admin-icon-button__label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+    }
+
+    .admin-tabbar {
+        top: var(--topbar-height);
+        right: auto;
+        width: var(--sidebar-width);
+        padding: var(--space-sm) var(--space-xs);
+        border-top: 0;
+        border-right: 1px solid var(--admin-line);
+        background: var(--color-bg);
+    }
+
+    .admin-tabbar ul {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .admin-tab {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: var(--space-sm);
+        height: 3rem;
+        padding: 0 var(--space-sm);
+        border-radius: var(--radius-sm);
+        font-size: 0.9375rem;
+    }
+
+    .admin-tab:hover {
+        color: var(--color-text);
+    }
+
+    .admin-tab[aria-current] {
+        background: rgb(var(--rgb-bone) / 0.06);
+    }
+
+    .admin-tab[aria-current]::before {
+        top: 50%;
+        left: 0;
+        width: 3px;
+        height: 1.5rem;
+        translate: 0 -50%;
+    }
+
+    .admin-tab__badge {
+        position: static;
+        margin-left: auto;
+    }
+
+    .admin-toast,
+    .admin-snackbar {
+        bottom: var(--space-md);
+        left: calc(var(--sidebar-width) + var(--space-md));
+    }
+
+    .editor-savebar {
+        bottom: 0;
+        margin: 0;
+        border: 1px solid var(--admin-line);
+        border-radius: var(--radius-md);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .admin-toast__text {
+        animation: toast-in var(--duration-base) var(--ease-out);
+    }
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
+
+/* ---------- FAQ ---------- */
+.faq-form {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+textarea.admin-input {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.faq-admin-list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faq-admin__question {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.admin-card > .faq-admin__answer {
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}
+
+.faq-admin__edit > summary {
+    width: fit-content;
+    list-style: none;
+}
+
+.faq-admin__edit > summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-admin__edit[open] > summary {
+    margin-bottom: var(--space-sm);
+}

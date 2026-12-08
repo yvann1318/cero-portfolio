@@ -1,0 +1,29 @@
+# Jamais de liste des fichiers d'un dossier sans index (ex. /assets/images/), quelle que soit la config du serveur.
+Options -Indexes
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    # Apache sert les .js en text/javascript (type officiel) : les deux types sont couverts.
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+RewriteEngine On
+
+# Une seule adresse officielle, en HTTPS : http:// et www. redirigent vers https://cerotattoo.com (SITE_URL).
+# Limité à ce domaine : le site local (127.0.0.1, localhost) n'est jamais redirigé. HTTPS vaut « on » chez OVH (vérifié).
+RewriteCond %{HTTP_HOST} ^(www\.)?cerotattoo\.com$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://cerotattoo.com%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

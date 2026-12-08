@@ -1,0 +1,184 @@
+/*
+ * Filtres de la galerie en onglets à l'encre : titres gothiques, trait d'encre en pointillés sous l'onglet choisi
+ * (il glisse d'un onglet à l'autre, posé par gallery/loader.js), sous-catégories en petites capitales séparées de croix.
+ */
+.filters {
+    --ease-ink: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ink-dash: repeating-linear-gradient(90deg, var(--color-text) 0 0.9rem, transparent 0.9rem 1.15rem);
+
+    position: relative;
+    margin: 0 auto var(--space-md);
+    text-align: center;
+}
+
+.filters__tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(1.25rem, 5vw, 2.5rem);
+    margin: 0;
+    padding: 0 0 0.6rem;
+    list-style: none;
+}
+
+.filters__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.15rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+.filters__tab:hover,
+.filters__tab[aria-current],
+.filters__tab.is-open {
+    color: var(--color-text);
+}
+
+/* Sans JavaScript : trait fixe sous l'onglet choisi. Avec, le trait glissant (.filters__ink) le remplace. */
+.filters__tab[aria-current]::after,
+.filters__tab.is-open::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.6rem;
+    height: 3px;
+    background: var(--ink-dash);
+}
+
+.filters.has-ink .filters__tab::after {
+    content: none;
+}
+
+.filters__ink {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--ink-dash);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filters__tab:focus-visible,
+.filters__sub:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+/* Sous-catégories : petites capitales, croix en séparateur (décor, tu aux lecteurs d'écran). */
+.filters__subs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.filters__subs[hidden] {
+    display: none;
+}
+
+.filters__subs li + li::before {
+    content: "†" / "";
+    padding: 0 0.6rem;
+    color: var(--graphite);
+}
+
+.filters__sub {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    letter-spacing: var(--tracking-widest);
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.filters__sub:hover {
+    color: var(--color-text);
+}
+
+/* Sous-catégorie choisie : texte os et soulignement, pas seulement un changement de teinte. */
+.filters__sub[aria-current] {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .filters__tab,
+    .filters__sub {
+        transition: color 0.35s ease;
+    }
+
+    .filters__ink {
+        transition:
+            translate 0.5s var(--ease-ink),
+            width 0.5s var(--ease-ink),
+            opacity 0.3s ease;
+    }
+
+    .filters__subs li {
+        transition: opacity 0.4s var(--ease-ink), translate 0.4s var(--ease-ink);
+        transition-delay: calc(var(--n, 0) * 60ms);
+    }
+
+    @starting-style {
+        .filters__subs li {
+            opacity: 0;
+            translate: 0 -0.4rem;
+        }
+    }
+
+    .filters__subs li:nth-child(2) {
+        --n: 1;
+    }
+
+    .filters__subs li:nth-child(3) {
+        --n: 2;
+    }
+}
+
+/*
+ * Apparition à la molette (--p posé par scroll-scenes.js, fini quand les filtres atteignent 40 % de l'écran) :
+ * les onglets sortent du flou un par un en montant, puis le trait d'encre se trace de gauche à droite (scale, distinct
+ * du translate posé par gallery/loader.js), puis les sous-catégories. Sans JavaScript, --p vaut 1 : tout est en place.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .has-scroll-scenes .filters__tab {
+        --t: clamp(0, calc((var(--p, 1) - var(--i, 0) * 0.15) / 0.45), 1);
+
+        opacity: var(--t);
+        filter: blur(calc((1 - var(--t)) * 8px));
+        translate: 0 calc((1 - var(--t)) * 3rem);
+        scale: calc(0.8 + 0.2 * var(--t));
+    }
+
+    .has-scroll-scenes .filters__tabs li:nth-child(2) .filters__tab {
+        --i: 1;
+    }
+
+    .has-scroll-scenes .filters__tabs li:nth-child(3) .filters__tab {
+        --i: 2;
+    }
+
+    .has-scroll-scenes .filters__ink {
+        transform-origin: 0 50%;
+        scale: clamp(0, calc((var(--p, 1) - 0.65) / 0.3), 1) 1;
+    }
+
+    .has-scroll-scenes .filters__subs {
+        opacity: clamp(0, calc((var(--p, 1) - 0.75) / 0.25), 1);
+    }
+}

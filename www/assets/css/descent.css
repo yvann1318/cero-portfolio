@@ -1,0 +1,237 @@
+/* « La descente » : grain dotwork qui s'épaissit en descendant et clous plantés entre les sections.
+   Le grain suit animation-timeline (CSS) ; les clous suivent --p (scroll-scenes.js).
+   Tout s'arrête avec « réduire les animations ». */
+
+/* Grain : derrière le contenu (main et pied de page passent au-dessus), donc jamais sur une photo. */
+.descent-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('/assets/images/dotwork.svg') repeat;
+    background-size: 160px;
+    opacity: 0.035;
+}
+
+/*
+ * Spectres dans les marges : les quatre planches du tatoueur, au trait couleur os (resources/generators/backdrop-ink.php),
+ * se suivent dans une colonne de chaque côté, dans un ordre différent, fondues vers le centre pour laisser le contenu
+ * dégagé. Derrière tout (le grain passe dessus), jamais sur une photo. À la molette, chaque colonne fait défiler ses
+ * dessins à une fraction de la vitesse de la page (backdrop.js) ; sans JavaScript ou en mouvement réduit, immobiles.
+ * Un fichier = un dessin puis du vide (358 × 2576 px) : décalés d'un quart de motif, les quatre ne se chevauchent pas.
+ */
+.backdrop {
+    --col: 24vw;
+    --tile: calc(var(--col) * 2576 / 358);
+
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* --travel (backdrop.js) = trajet de la colonne sur toute la page : elle est assez haute pour ne jamais laisser de vide. */
+.backdrop__col {
+    position: absolute;
+    top: 0;
+    width: var(--col);
+    height: calc(100lvh + var(--travel, 0px));
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+    opacity: 0.24;
+    will-change: transform;
+}
+
+/* Défilement piloté par le navigateur lui-même (hors du JavaScript) : fluide sur téléphone. Sinon, backdrop.js. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        .backdrop__col {
+            animation: backdrop-drift linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+}
+
+@keyframes backdrop-drift {
+    to {
+        transform: translateY(calc(-1 * var(--travel, 0px)));
+    }
+}
+
+.backdrop__col--left {
+    left: 0;
+    background-image:
+        url('/assets/images/backdrop/backdrop-5.webp'),
+        url('/assets/images/backdrop/backdrop-7.webp'),
+        url('/assets/images/backdrop/backdrop-6.webp'),
+        url('/assets/images/backdrop/backdrop-8.webp');
+    background-position: 0 0, 0 calc(var(--tile) * 0.25), 0 calc(var(--tile) * 0.5), 0 calc(var(--tile) * 0.75);
+    mask-image: linear-gradient(90deg, #000 40%, transparent 98%);
+}
+
+.backdrop__col--right {
+    right: 0;
+    background-image:
+        url('/assets/images/backdrop/backdrop-8.webp'),
+        url('/assets/images/backdrop/backdrop-6.webp'),
+        url('/assets/images/backdrop/backdrop-5.webp'),
+        url('/assets/images/backdrop/backdrop-7.webp');
+    background-position:
+        0 calc(var(--tile) * 0.125),
+        0 calc(var(--tile) * 0.375),
+        0 calc(var(--tile) * 0.625),
+        0 calc(var(--tile) * 0.875);
+    mask-image: linear-gradient(270deg, #000 40%, transparent 98%);
+}
+
+/* Téléphone : le contenu occupe toute la largeur, les spectres se font plus étroits et plus discrets. */
+@media (max-width: 47.99rem) {
+    .backdrop {
+        --col: 22vw;
+    }
+
+    .backdrop__col {
+        opacity: 0.15;
+    }
+}
+
+main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/*
+ * Clous plantés : la dalle se dessine, chaque clou tombe du haut et s'y plante (chute accélérée, --d = son
+ * moment), les croix inversées apparaissent, la dalle se fissure à chaque impact.
+ */
+.nail-divider {
+    --ground: clamp(0, var(--p, 1) / 0.25, 1);
+
+    margin: 0 0 var(--space-md);
+}
+
+/*
+ * Hauteur proportionnelle à la largeur (ratio du viewBox) : les clous restent entiers sur grand écran.
+ * Sur téléphone, le minimum de 6rem prend le relais et « slice » recadre les côtés, jamais le bas.
+ */
+.nail-divider__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 6rem;
+    aspect-ratio: 1200 / 230;
+}
+
+/* Dalle sombre (elle recouvre la pointe des clous plantés), bord à peine éclairé ; elle se dessine de gauche à droite. */
+.nail-divider__ground {
+    transform: scaleX(var(--ground));
+    transform-origin: 0 0;
+}
+
+.nail-divider__slab {
+    fill: rgb(var(--rgb-graphite) / 0.35);
+}
+
+.nail-divider__edge {
+    fill: none;
+    stroke: rgb(var(--rgb-bone) / 0.16);
+    stroke-width: 1;
+}
+
+/*
+ * Fissures : chaque trait pousse depuis la pointe du clou (pathLength="1", stroke-dashoffset de 1 à 0) dès que le clou
+ * touche la dalle (fin de sa chute : --d + 0.14), puis les ramifications un peu après. Liées au défilement comme la
+ * chute : elles grandissent en descendant, se referment en remontant. Sans JavaScript, --p vaut 1 : fissures complètes.
+ */
+.nail-divider__crack {
+    --grow: clamp(0, (var(--p, 1) - var(--d) - 0.14) / 0.18, 1);
+
+    fill: none;
+    stroke: rgb(var(--rgb-bone) / 0.55);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--grow));
+}
+
+.nail-divider__crack--branch {
+    --grow: clamp(0, (var(--p, 1) - var(--d) - 0.2) / 0.16, 1);
+
+    stroke: rgb(var(--rgb-bone) / 0.4);
+    stroke-width: 0.8;
+}
+
+/* Chute au carré de la progression (comme sous l'effet de la gravité) ; au repos, le clou est au-dessus du cadre. */
+.nail-divider__nail {
+    --fall: clamp(0, (var(--p, 1) - var(--d)) / 0.14, 1);
+
+    transform: translateY(calc((var(--fall) * var(--fall) - 1) * 220px));
+}
+
+.nail-divider__cross {
+    --show: clamp(0, (var(--p, 1) - var(--d)) / 0.18, 1);
+
+    opacity: var(--show);
+    transform: translateY(calc((1 - var(--show)) * -14px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        .descent-grain {
+            animation: descent-deepen linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+
+    /* Secours (descent.js) : apparition déclenchée une fois à l'arrivée à l'écran. */
+    .descent-fallback .reveal {
+        opacity: 0;
+        translate: 0 2rem;
+        transition: opacity 0.8s var(--ease-out), translate 0.8s var(--ease-out);
+    }
+
+    .descent-fallback .reveal.is-visible {
+        opacity: 1;
+        translate: 0;
+    }
+}
+
+@keyframes descent-deepen {
+    from {
+        opacity: 0.025;
+    }
+
+    to {
+        opacity: 0.075;
+    }
+}
+
+/* Titre qui se forme comme une encre qui se resserre, ses deux filets s'étirent depuis le centre (--p de scroll-scenes.js). */
+@media (prefers-reduced-motion: no-preference) {
+    /* Agrandi à 130 % au départ, le titre déborderait de la page : défilement horizontal sur téléphone. */
+    .has-scroll-scenes .section:has(.ink-title) {
+        overflow-x: clip;
+    }
+
+    .has-scroll-scenes .ink-title {
+        opacity: calc(0.15 + 0.85 * var(--p, 1));
+        filter: blur(calc((1 - var(--p, 1)) * 10px));
+        transform: scale(calc(1.3 - 0.3 * var(--p, 1)));
+    }
+
+    .has-scroll-scenes .ink-title::before,
+    .has-scroll-scenes .ink-title::after {
+        transform: scaleX(var(--p, 1));
+    }
+
+    .has-scroll-scenes .ink-title::before {
+        transform-origin: right;
+    }
+
+    .has-scroll-scenes .ink-title::after {
+        transform-origin: left;
+    }
+}

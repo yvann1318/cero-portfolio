@@ -1,0 +1,10 @@
+# Modules ES de la galerie : ils s'importent entre eux par chemin relatif, sans le ?v= qu'ajoute asset().
+# Le cache d'un an des autres fichiers JS garderait donc un ancien module après un déploiement :
+# ici le navigateur revalide à chaque visite (réponse 304 tant que le fichier n'a pas changé).
+<IfModule mod_expires.c>
+    ExpiresByType text/javascript "access plus 0 seconds"
+    ExpiresByType application/javascript "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+</IfModule>

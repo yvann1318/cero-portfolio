@@ -1,0 +1,75 @@
+{% extends 'layout/admin.html.twig' %}
+{% import 'components/admin/icon.html.twig' as ui %}
+
+{% block title %}Avis — Administration{% endblock %}
+
+{# Les macros ne voient pas les variables de la page : le jeton CSRF est passé en paramètre. #}
+{% macro action(token, path, id, tab, label, class, confirm) %}
+    <form method="post" action="{{ path }}" {% if confirm %}data-confirm="{{ confirm }}" data-confirm-label="{{ label }}"{% endif %}>
+        <input type="hidden" name="csrf_token" value="{{ token }}">
+        <input type="hidden" name="id" value="{{ id }}">
+        <input type="hidden" name="onglet" value="{{ tab }}">
+        <button type="submit" class="btn {{ class }}">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{% block admin_content %}
+    {% import _self as review %}
+    {% set approved = moderatedReviews|filter(r => r.status == 'approved') %}
+    {% set rejected = moderatedReviews|filter(r => r.status == 'rejected') %}
+    {% set lists = {attente: pendingReviews, publies: approved, refuses: rejected} %}
+
+    <header class="admin-page-header">
+        <h1>Avis</h1>
+        <p>Rien n'est publié sans ton accord.</p>
+    </header>
+
+    <nav aria-label="Filtrer les avis">
+        <ul class="admin-tabs" role="list">
+            {% for id, label in {attente: 'En attente', publies: 'Publiés', refuses: 'Refusés'} %}
+                <li>
+                    <a href="/admin/avis?onglet={{ id }}" {% if tab == id %}aria-current="page"{% endif %}>
+                        {{ label }} <span class="admin-tabs__count">{{ lists[id]|length }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    {% if tab == 'refuses' %}
+        <p class="admin-hint">Les avis refusés sont supprimés automatiquement 30 jours après ta décision.</p>
+    {% endif %}
+
+    {% if lists[tab] is empty %}
+        <p class="admin-empty">
+            {{ {attente: 'Aucun avis en attente. Tu seras averti par la pastille rouge du menu.', publies: 'Aucun avis publié pour le moment.', refuses: 'Aucun avis refusé.'}[tab] }}
+        </p>
+    {% else %}
+        <ul class="review-list" role="list">
+            {% for item in lists[tab] %}
+                <li>
+                    <article class="admin-card review-admin">
+                        <div class="review-admin__meta">
+                            <span class="review-admin__author">{{ item.authorName }}</span>
+                            <time class="review-admin__date" datetime="{{ item.submittedAt|date('Y-m-d') }}">Reçu le {{ item.submittedAt|date_long }}</time>
+                        </div>
+                        <p class="review-admin__body">{{ item.body|nl2br }}</p>
+
+                        <div class="admin-actions">
+                            {% if tab == 'attente' %}
+                                {{ review.action(csrfToken, '/admin/avis/approuver', item.id, tab, 'Publier', 'btn--primary') }}
+                                {{ review.action(csrfToken, '/admin/avis/refuser', item.id, tab, 'Refuser', 'btn--ghost') }}
+                            {% elseif tab == 'publies' %}
+                                {{ review.action(csrfToken, '/admin/avis/refuser', item.id, tab, 'Retirer du site', 'btn--ghost') }}
+                                {{ review.action(csrfToken, '/admin/avis/supprimer', item.id, tab, 'Supprimer', 'btn--danger', "Supprimer définitivement l'avis de " ~ item.authorName ~ ' ? Cette action est irréversible.') }}
+                            {% else %}
+                                {{ review.action(csrfToken, '/admin/avis/approuver', item.id, tab, 'Publier quand même', 'btn--ghost') }}
+                                {{ review.action(csrfToken, '/admin/avis/supprimer', item.id, tab, 'Supprimer', 'btn--danger', "Supprimer définitivement l'avis de " ~ item.authorName ~ ' ? Cette action est irréversible.') }}
+                            {% endif %}
+                        </div>
+                    </article>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% import 'components/ornament.html.twig' as ornament %}
+
+<footer class="site-footer">
+    {# Squelette agrippé au filet du haut : le rebord, c'est le pied de page. Le crâne remonte à l'arrivée en bas de page et ses yeux suivent la souris (footer-skeleton.js). #}
+    <svg class="footer-skeleton" viewBox="0 0 400 220" aria-hidden="true" focusable="false" data-skeleton>
+        <use href="{{ asset('/assets/images/skeleton-footer.svg') }}#skeleton"></use>
+    </svg>
+
+    <div class="site-footer__brand">
+        {{ ornament.symbol('eye', 'site-footer__eye') }}
+        <p class="site-footer__name">{{ site.name }}</p>
+        <p class="site-footer__region">{{ 'Tatoueur · %region%'|t({'%region%': site.region}) }}</p>
+    </div>
+
+    {# Simple lien : aucun script ni témoin Meta chargé (Loi 25, CSP). #}
+    <a class="site-footer__instagram" href="{{ site.instagramUrl }}" rel="me noopener" target="_blank">
+        <img class="site-footer__instagram-icon" src="{{ asset('/assets/images/instagram.svg') }}" alt="" width="24" height="24">
+        <span class="sr-only">{{ 'Instagram de %name% (nouvel onglet)'|t({'%name%': site.name}) }}</span>
+    </a>
+
+    <ul class="site-footer__links" role="list">
+        <li><a href="{{ url('/mentions-legales') }}">{{ 'Mentions légales'|t }}</a></li>
+        <li><a href="{{ url('/politique-de-confidentialite') }}">{{ 'Politique de confidentialité'|t }}</a></li>
+    </ul>
+
+    <p class="site-footer__copyright">© {{ 'now'|date('Y') }} {{ site.brand }}</p>
+</footer>

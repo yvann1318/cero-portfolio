@@ -1,0 +1,59 @@
+{#
+    Filtres en onglets à l'encre : Tout, puis chaque catégorie ; un trait d'encre glisse sous l'onglet choisi
+    (gallery/loader.js). Sous la catégorie ouverte, ses sous-catégories, séparées par des croix.
+    data-filter (?style=, catégorie ou sous-catégorie : leurs slugs ne se confondent jamais) est lu par gallery/loader.js ;
+    sans JS, ce sont de simples liens. Une catégorie ou sous-catégorie sans photo n'est pas proposée.
+#}
+{% set active = gallery.styleSlug %}
+{% set activeStyle = styles|filter(style => style.slug == active)|first %}
+{% set activeCategory = active in categories|keys ? active : (activeStyle ? activeStyle.category : null) %}
+<nav class="filters" aria-label="{{ 'Filtrer la galerie'|t }}" data-progress data-progress-edge="top" data-progress-start="0.9" data-progress-end="0.4">
+    <ul class="filters__tabs" role="list">
+        <li>
+            <a class="filters__tab" href="{{ url('/') }}#galerie" data-filter="" data-category="" {% if active is null %}aria-current="true"{% endif %}>
+                {{ 'Tout'|t }}
+                <span class="sr-only">{{ (galleryTotal > 1 ? '(%n% pièces)' : '(%n% pièce)')|t({'%n%': galleryTotal}) }}</span>
+            </a>
+        </li>
+        {% for category, label in categories %}
+            {% set categoryCount = styles|filter(style => style.category == category)|reduce((sum, style) => sum + (styleCounts[style.slug] ?? 0), 0) %}
+            {% if categoryCount > 0 or category == activeCategory %}
+                <li>
+                    <a
+                        class="filters__tab{{ category == activeCategory ? ' is-open' }}"
+                        href="{{ url('/?style=' ~ category ~ '#galerie') }}"
+                        data-filter="{{ category }}"
+                        data-category="{{ category }}"
+                        {% if active == category %}aria-current="true"{% endif %}
+                    >
+                        {{ label|t }}
+                        <span class="sr-only">{{ (categoryCount > 1 ? '(%n% pièces)' : '(%n% pièce)')|t({'%n%': categoryCount}) }}</span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+    <span class="filters__ink" aria-hidden="true" data-filters-ink></span>
+
+    {% for category, label in categories %}
+        <ul class="filters__subs" role="list" aria-label="{{ '%category% : sous-catégories'|t({'%category%': label|t}) }}" data-subfilters="{{ category }}" {% if category != activeCategory %}hidden{% endif %}>
+            {% for style in styles|filter(style => style.category == category) %}
+                {% set styleCount = styleCounts[style.slug] ?? 0 %}
+                {% if styleCount > 0 or style.slug == active %}
+                    <li>
+                        <a
+                            class="filters__sub"
+                            href="{{ url('/?style=' ~ style.slug|url_encode ~ '#galerie') }}"
+                            data-filter="{{ style.slug }}"
+                            data-category="{{ category }}"
+                            {% if style.slug == active %}aria-current="true"{% endif %}
+                        >
+                            {{ style.name|t }}
+                            <span class="sr-only">{{ (styleCount > 1 ? '(%n% pièces)' : '(%n% pièce)')|t({'%n%': styleCount}) }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endfor %}
+</nav>

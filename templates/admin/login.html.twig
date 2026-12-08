@@ -1,0 +1,56 @@
+{% extends 'layout/base.html.twig' %}
+{% import 'components/admin/icon.html.twig' as ui %}
+{% import 'components/ornament.html.twig' as ornament %}
+
+{% block title %}Connexion — Administration{% endblock %}
+
+{% block body_class %}admin admin--login{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('/assets/css/admin.css') }}">
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+    <div class="login-card">
+        <div class="login-card__brand">
+            {{ ornament.symbol('eye', 'login-card__eye') }}
+            <h1>{{ site.name }}</h1>
+            <p>Administration du site</p>
+        </div>
+
+        {% if error %}
+            <p class="admin-alert" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ loginPath }}" class="admin-card">
+            <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+
+            <div class="admin-field">
+                <label for="email">Courriel</label>
+                <input class="admin-input" type="email" id="email" name="email" required autocomplete="username" inputmode="email" autocapitalize="none">
+            </div>
+
+            <div class="admin-field">
+                <label for="password">Mot de passe</label>
+                <div class="password-field">
+                    <input class="admin-input" type="password" id="password" name="password" required autocomplete="current-password">
+                    <button type="button" class="admin-icon-button password-field__toggle" data-password-toggle aria-controls="password" aria-pressed="false">
+                        <span data-password-icon="show">{{ ui.icon('eye') }}</span>
+                        <span data-password-icon="hide" hidden>{{ ui.icon('eye-off') }}</span>
+                        <span class="sr-only" data-password-label>Afficher le mot de passe</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">Se connecter</button>
+        </form>
+    </div>
+{% endblock %}
+
+{% block site_footer %}{% endblock %}
+
+{% block nav_script %}
+    <script src="{{ asset('/assets/js/admin.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,307 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-bg);
+    /* Grain d'encre : tuile SVG hébergée sur le site, la CSP interdit les images data:. */
+    background-image: url('/assets/images/texture/grain.svg');
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+
+a {
+    color: var(--color-text);
+}
+
+a:hover {
+    color: var(--color-link-hover);
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: var(--space-sm) var(--space-md);
+}
+
+.nav-list a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: var(--font-display);
+}
+
+.section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+}
+
+.review-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    padding: var(--space-md);
+}
+
+.review-card__author {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    max-width: 480px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.form-field--checkbox {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-xs);
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--space-xs);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+}
+
+.button-primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border: none;
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer;
+    font-family: var(--font-display);
+    align-self: flex-start;
+}
+
+.button-primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    padding: var(--space-sm);
+    cursor: pointer;
+}
+
+/* Cicatrice suturée en dégradés : la CSP (img-src 'self') interdit les SVG en data:. */
+.stitched {
+    position: relative;
+}
+
+.stitched::after {
+    content: "";
+    position: absolute;
+    right: -0.375rem;
+    bottom: 0;
+    left: -0.375rem;
+    height: 0.625rem;
+    background:
+        linear-gradient(var(--color-ornament), var(--color-ornament)) center / 100% 2px no-repeat,
+        repeating-linear-gradient(70deg, var(--color-ornament) 0 2px, transparent 2px 9px);
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.stitched[aria-current]::after,
+.stitched:focus-visible::after {
+    clip-path: inset(0);
+}
+
+.stitched[aria-current]::after {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .stitched:hover::after {
+        clip-path: inset(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* steps() : la suture apparaît point par point, comme cousue à la main. */
+    .stitched::after {
+        transition: clip-path 0.5s steps(6);
+    }
+}
+
+/* Titre encadré de deux filets qui s'estompent ; --ornate-rule règle leur couleur. */
+.ornate-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin: 0 0 var(--space-md);
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+.ornate-title::before,
+.ornate-title::after {
+    content: "";
+    flex: 0 1 4.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ornate-rule, var(--color-ornament)));
+}
+
+.ornate-title::after {
+    background: linear-gradient(90deg, var(--ornate-rule, var(--color-ornament)), transparent);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.section {
+    scroll-margin-top: calc(var(--header-height) + var(--space-sm));
+}
+
+@media (max-width: 640px) {
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        display: none;
+    }
+
+    .nav-list.is-open {
+        display: flex;
+    }
+}
+
+.form-error {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: var(--space-sm) var(--space-md);
+}
+
+.form-success {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.form-field--honeypot {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+}
+
+.phone-field {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.country-select-wrapper {
+    position: relative;
+    flex: 0 0 auto;
+    width: 5.5rem;
+}
+
+.country-select-display {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--space-xs);
+    font-size: var(--font-size-base);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.country-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.country-select-wrapper:focus-within .country-select-display {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+.phone-field input {
+    flex: 1;
+}
+
+.flag-icon {
+    width: 1.3em;
+    height: 1em;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.form-hint {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.form-error ul {
+    margin: var(--space-xs) 0 0;
+    padding-left: 1.25em;
+    font-weight: 400;
+}

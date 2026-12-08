@@ -1,0 +1,84 @@
+{#
+    Séparateur entre deux sections, piloté par le défilement (--p de scroll-scenes.js, descent.css) : le filet du bas
+    se dessine, les clous tombent du haut et s'y plantent l'un après l'autre (--d = moment de la chute), les croix
+    inversées apparaissent entre eux ; à l'impact, des fissures partent de la pointe et se propagent dans la dalle.
+    Formes dans ornaments.svg (nail, nail-dark, cross-inverted). Sans JavaScript ou en mouvement réduit : scène figée, complète.
+    Fichier généré par resources/generators/nail-divider-gen.pl : régénérer plutôt que retoucher à la main.
+#}
+{% set sprite = asset('/assets/images/ornaments.svg') %}
+<div class="nail-divider" aria-hidden="true" data-progress data-progress-start="0.95" data-progress-end="0.35">
+    <svg class="nail-divider__svg" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice" focusable="false">
+        <g class="nail-divider__cross" style="--d: 0.15"><g transform="translate(122 82) rotate(-4) scale(0.55)"><use href="{{ sprite }}#cross-inverted" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__cross" style="--d: 0.21"><g transform="translate(262 70) rotate(3) scale(0.62)"><use href="{{ sprite }}#cross-inverted-dark" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__cross" style="--d: 0.27"><g transform="translate(402 90) rotate(0) scale(0.5)"><use href="{{ sprite }}#cross-inverted" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__cross" style="--d: 0.32"><g transform="translate(535 74) rotate(-5) scale(0.6)"><use href="{{ sprite }}#cross-inverted-dark" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__cross" style="--d: 0.38"><g transform="translate(668 86) rotate(4) scale(0.55)"><use href="{{ sprite }}#cross-inverted" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__cross" style="--d: 0.43"><g transform="translate(802 72) rotate(-3) scale(0.62)"><use href="{{ sprite }}#cross-inverted-dark" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__cross" style="--d: 0.49"><g transform="translate(940 92) rotate(5) scale(0.5)"><use href="{{ sprite }}#cross-inverted" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__cross" style="--d: 0.55"><g transform="translate(1078 76) rotate(0) scale(0.58)"><use href="{{ sprite }}#cross-inverted-dark" x="-14" y="0" width="28" height="70"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.26"><g transform="translate(55 85.18) rotate(-9) scale(1.6)"><use href="{{ sprite }}#nail" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.05"><g transform="translate(190 69.61) rotate(6) scale(1.85)"><use href="{{ sprite }}#nail-dark" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.47"><g transform="translate(335 78.14) rotate(-3) scale(1.7)"><use href="{{ sprite }}#nail" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.19"><g transform="translate(470 91.65) rotate(11) scale(1.5)"><use href="{{ sprite }}#nail-dark" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.61"><g transform="translate(600 60.66) rotate(-6) scale(2)"><use href="{{ sprite }}#nail" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.12"><g transform="translate(735 84.23) rotate(4) scale(1.6)"><use href="{{ sprite }}#nail-dark" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.40"><g transform="translate(870 76.6) rotate(-10) scale(1.75)"><use href="{{ sprite }}#nail" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.54"><g transform="translate(1010 90.67) rotate(7) scale(1.5)"><use href="{{ sprite }}#nail-dark" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__nail" style="--d: 0.33"><g transform="translate(1145 78.25) rotate(-4) scale(1.7)"><use href="{{ sprite }}#nail" x="-10" y="0" width="20" height="62"/></g></g>
+        <g class="nail-divider__ground"><rect class="nail-divider__slab" x="0" y="176" width="1200" height="54"/><path class="nail-divider__edge" d="M0 176.5 H1200"/></g>
+        <g class="nail-divider__cracks" style="--d: 0.26">
+            <path class="nail-divider__crack" d="M70.02 177 L48.12 190.51 L31.43 186.94 L12.98 192.63 L-2.45 196.8 L-22.45 208.07" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M48.12 190.51 L68.75 205.62 L85.68 214.05 L99.04 209.7" pathLength="1"/>
+            <path class="nail-divider__crack" d="M70.02 177 L91.55 188.1 L114.61 191.88 L133.33 189.87 L157.93 197.54 L169.66 207.98 L186.02 219.77" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M114.61 191.88 L136.76 196.99 L148.46 203.33 L173.26 208.23" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.05">
+            <path class="nail-divider__crack" d="M178.4 177 L164.29 186.66 L143.69 181.22 L122.58 195.95 L102.03 206.76" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M143.69 181.22 L119.97 179 L103.84 188.09 L90.73 199.17" pathLength="1"/>
+            <path class="nail-divider__crack" d="M178.4 177 L193.92 179 L206.89 179 L220.72 187.67 L235.13 186.13 L255.75 183.05 L280.33 189.4" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M193.92 179 L171.7 179 L156.95 189.57 L138.57 200.29" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.47">
+            <path class="nail-divider__crack" d="M340.34 177 L321 184.4 L303.46 181.51 L280.24 189.11 L267.09 191.06 L242.98 196.86" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M321 184.4 L307.56 181.91 L286.91 185.34 L261.64 193.48" pathLength="1"/>
+            <path class="nail-divider__crack" d="M340.34 177 L363.03 183.28 L388.21 190.28 L398.36 186.71 L416.17 189.53 L437.72 202.33" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M363.03 183.28 L378.01 192.12 L398.56 205.03 L411.39 202.09" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.19">
+            <path class="nail-divider__crack" d="M452.83 177 L434.51 192.1 L413.14 197.18 L398.99 196.23 L377.06 209.26 L355.94 213.53 L345.24 210.19" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M434.51 192.1 L414.06 204.26 L396.87 207.64 L382.69 213.77" pathLength="1"/>
+            <path class="nail-divider__crack" d="M452.83 177 L464.07 186.52 L483.07 197.12 L498 206.41 L512.8 210.69 L532.17 226" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M464.07 186.52 L440.87 184.27 L420.42 191.83 L401.52 185.48" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.61">
+            <path class="nail-divider__crack" d="M612.54 177 L590.2 181.81 L573.74 190.13 L556.02 188.14 L542.74 184.58 L524.18 191" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M573.74 190.13 L551.9 186.16 L540.45 183.18 L529.41 190.94" pathLength="1"/>
+            <path class="nail-divider__crack" d="M612.54 177 L638.01 179 L652.49 179 L674.98 182.75 L692.93 193.72 L716.33 199.69" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M652.49 179 L666.77 179 L685.33 193.04 L702.19 200.06" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.12">
+            <path class="nail-divider__crack" d="M728.3 177 L716.37 179 L692.67 191.61 L672.07 206.46 L657.68 214.83" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M716.37 179 L729.39 179 L744.51 185.15 L763.01 190.04" pathLength="1"/>
+            <path class="nail-divider__crack" d="M728.3 177 L744.33 181.38 L760.92 179.09 L772.3 189.03 L789.64 193.98 L805.45 196.92" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M744.33 181.38 L761.81 190.88 L784.44 205.51 L801.76 201.87" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.40">
+            <path class="nail-divider__crack" d="M888.23 177 L869.05 182.6 L853.95 193.08 L837.16 206.34 L815.05 204.17" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M869.05 182.6 L882.73 193.18 L900.25 196.79 L912.21 205.58" pathLength="1"/>
+            <path class="nail-divider__crack" d="M888.23 177 L906.55 188.46 L925.2 200.59 L944.59 210.49 L966.55 222.45 L984.1 220.72" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M925.2 200.59 L907.79 198.52 L889.28 207.3 L871.19 211.09" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.54">
+            <path class="nail-divider__crack" d="M999.03 177 L984.52 185.45 L967.14 188.09 L949.86 198.77 L931.82 192.64" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M984.52 185.45 L1010.31 191.16 L1025.29 200.49 L1039.39 210.73" pathLength="1"/>
+            <path class="nail-divider__crack" d="M999.03 177 L1015.01 189.52 L1028.78 198.11 L1049.05 203.98 L1064.03 213.37" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M1028.78 198.11 L1008.9 201.05 L986.63 213.97 L963.83 223.07" pathLength="1"/>
+        </g>
+        <g class="nail-divider__cracks" style="--d: 0.33">
+            <path class="nail-divider__crack" d="M1152.12 177 L1127.31 186.8 L1111.8 197.55 L1088.35 196.04 L1072.39 198.44" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M1127.31 186.8 L1116.27 195.96 L1099.15 208.75 L1074.79 217.06" pathLength="1"/>
+            <path class="nail-divider__crack" d="M1152.12 177 L1164.7 183.22 L1182.94 192.27 L1203.14 200.3 L1214.65 208.66" pathLength="1"/>
+            <path class="nail-divider__crack nail-divider__crack--branch" d="M1182.94 192.27 L1203.68 188.17 L1222.95 190.93 L1237.52 198.01" pathLength="1"/>
+        </g>
+    </svg>
+</div>

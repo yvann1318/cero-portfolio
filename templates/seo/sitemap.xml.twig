@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{# Plan du site pour Google : chaque page dans ses deux langues, reliées entre elles (hreflang), et les photos de la galerie pour Google Images. #}
+<urlset
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+    xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+    {% for path in ['/', '/avis', '/politique-de-confidentialite', '/mentions-legales']|filter(path => path != '/avis' or site.reviewsEnabled) %}
+        {% for locale in ['fr', 'en'] %}
+            <url>
+                <loc>{{ site.url }}{{ url(path, locale) }}</loc>
+                <xhtml:link rel="alternate" hreflang="fr-CA" href="{{ site.url }}{{ url(path, 'fr') }}"/>
+                <xhtml:link rel="alternate" hreflang="en-CA" href="{{ site.url }}{{ url(path, 'en') }}"/>
+                <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ url(path, 'fr') }}"/>
+                {% if path == '/' %}
+                    {% for image in images %}
+                        <image:image>
+                            <image:loc>{{ site.url }}/uploads/{{ image.filename }}</image:loc>
+                        </image:image>
+                    {% endfor %}
+                {% endif %}
+            </url>
+        {% endfor %}
+    {% endfor %}
+</urlset>

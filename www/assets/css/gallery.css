@@ -1,0 +1,295 @@
+.section--gallery {
+    max-width: var(--content-max);
+}
+
+.gallery-intro {
+    display: grid;
+    justify-items: center;
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.gallery-intro__kicker {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+}
+
+.gallery-intro__title {
+    margin: 0;
+    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+}
+
+.gallery-intro__bars {
+    width: 6.5rem;
+    height: 0.5rem;
+    margin-top: var(--space-sm);
+    color: var(--color-ornament);
+}
+
+.gallery.is-filtering [data-gallery-grid] {
+    opacity: 0.3;
+    cursor: progress;
+}
+
+.gallery.is-loading-more .gallery-more__button {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.gallery-empty {
+    color: var(--color-text-muted);
+    font-style: italic;
+    text-align: center;
+}
+
+.gallery-more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+.gallery-more[hidden],
+.gallery-empty[hidden] {
+    display: none;
+}
+
+html:has(.viewer[open]) {
+    overflow: hidden;
+}
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: rgb(var(--rgb-ink) / 0.97);
+    border: 0;
+    color: var(--color-text);
+}
+
+.viewer::backdrop {
+    background: transparent;
+}
+
+.viewer__stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    /* Pistes minmax(0, …) : sans elles, la piste « auto » s'élargit à la taille naturelle de l'image. */
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 4rem var(--space-sm) var(--space-md);
+    touch-action: pan-y;
+}
+
+.viewer__image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
+.viewer__image.is-loading {
+    filter: blur(10px) brightness(0.6);
+}
+
+.viewer__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-sm);
+    max-width: 100%;
+}
+
+.viewer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--space-2xs) var(--space-sm);
+}
+
+.viewer__label {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+}
+
+.viewer__date {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.viewer__share {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgb(var(--rgb-bone) / 0.5);
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.viewer__share:hover {
+    border-color: var(--color-text);
+}
+
+.viewer__share:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+.viewer__share-status {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.viewer__share-status:empty {
+    display: none;
+}
+
+.viewer__count {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+}
+
+.viewer__close,
+.viewer__nav {
+    position: absolute;
+    z-index: 1;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    background: rgb(var(--rgb-ink) / 0.6);
+    border: 0;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.viewer__close:focus-visible,
+.viewer__nav:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+.viewer__close {
+    top: var(--space-xs);
+    right: var(--space-xs);
+}
+
+.viewer__close-bar {
+    position: absolute;
+    top: calc(50% - 1px);
+    left: 0.75rem;
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+    rotate: 45deg;
+}
+
+.viewer__close-bar + .viewer__close-bar {
+    rotate: -45deg;
+}
+
+.viewer__nav {
+    top: 50%;
+    translate: 0 -50%;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.viewer__nav--prev {
+    left: var(--space-xs);
+}
+
+.viewer__nav--next {
+    right: var(--space-xs);
+}
+
+/* aria-disabled plutôt que disabled : un bouton désactivé ferait perdre le focus clavier. */
+.viewer__nav[aria-disabled="true"] {
+    opacity: 0.25;
+    cursor: default;
+}
+
+@media (hover: hover) {
+    .viewer__close:hover,
+    .viewer__nav:not([aria-disabled="true"]):hover {
+        color: var(--color-link-hover);
+    }
+}
+
+@media (min-width: 48rem) {
+    .viewer__nav--prev {
+        left: var(--space-sm);
+    }
+
+    .viewer__nav--next {
+        right: var(--space-sm);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .viewer__image {
+        transition: filter 0.4s;
+    }
+}
+
+
+/*
+ * Titre de la galerie, formé à la molette (--p de scroll-scenes.js sur .gallery-intro) : chaque lettre tombe de haut,
+ * grande, floue et inclinée, puis se pose nette, l'une après l'autre (--i), comme de l'encre qui se condense.
+ * « Portfolio » se resserre d'abord, les barres d'encre se tracent à la fin. Sans JavaScript, --p vaut 1.
+ */
+.gallery-intro__letter {
+    display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .has-scroll-scenes .gallery-intro__letter {
+        --l: clamp(0, calc((var(--p, 1) * (var(--n) + 3) - var(--i)) / 3), 1);
+
+        opacity: var(--l);
+        filter: blur(calc((1 - var(--l)) * 12px));
+        transform:
+            translateY(calc((1 - var(--l)) * -0.6em))
+            rotate(calc((1 - var(--l)) * var(--tilt, 10deg)))
+            scale(calc(1.9 - 0.9 * var(--l)));
+    }
+
+    .has-scroll-scenes .gallery-intro__letter:nth-child(odd) {
+        --tilt: -12deg;
+    }
+
+    .has-scroll-scenes .gallery-intro__letter:nth-child(3n) {
+        --tilt: 6deg;
+    }
+
+    .has-scroll-scenes .gallery-intro__kicker {
+        --k: clamp(0, calc(var(--p, 1) / 0.35), 1);
+
+        opacity: var(--k);
+        letter-spacing: calc(var(--tracking-widest) + (1 - var(--k)) * 0.9em);
+    }
+
+    .has-scroll-scenes .gallery-intro__bars {
+        transform: scaleX(clamp(0, calc((var(--p, 1) - 0.7) / 0.3), 1));
+    }
+}

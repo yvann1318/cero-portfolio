@@ -1,0 +1,170 @@
+# Intégration continue : à chaque push et pull request, GitHub vérifie le style, les types, les traductions,
+# les failles connues des dépendances et le build des îlots React. Un push sur master tout au vert est déployé (job deploy).
+# Versions des actions épinglées (vérifiées le 2026-12-02) ; PHP 8.4 = la version de l'hébergement OVH.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Le workflow ne fait que lire le dépôt : aucun droit d'écriture accordé au jeton GitHub.
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP (style, PHPStan, traductions, audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - name: Dépendances Composer (versions du composer.lock)
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Style du code (PHP-CS-Fixer)
+        run: composer lint:check
+
+      - name: Analyse statique (PHPStan niveau 8)
+        run: composer analyse -- --no-progress
+
+      - name: Tests unitaires (PHPUnit)
+        run: composer test
+
+      - name: Traductions anglaises complètes
+        run: php bin/check-translations.php
+
+      - name: Failles connues (Composer)
+        run: composer audit
+
+  islands:
+    name: Îlot ${{ matrix.island }} (types, build, audit)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        island: [editor, gallery-dnd]
+    defaults:
+      run:
+        working-directory: admin-app/${{ matrix.island }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: admin-app/${{ matrix.island }}/package-lock.json
+
+      - name: Dépendances npm (versions du package-lock.json)
+        run: npm ci
+
+      - name: Types TypeScript
+        run: npx tsc --noEmit -p .
+
+      - name: Build Vite
+        run: npm run build
+
+      - name: Failles connues (npm, gravité élevée et plus)
+        run: npm audit --audit-level=high
+
+  # Migrations sur une base vide : toutes s'appliquent dans l'ordre, une 2e exécution n'a plus rien à faire,
+  # et le seed fonctionne sur le schéma obtenu. Une migration cassée est arrêtée ici, pas en production.
+  migrations:
+    name: Migrations sur MySQL jetable
+    runs-on: ubuntu-latest
+    services:
+      # Même image que docker-compose.yml : les garder alignées (puis sur la version OVH, phase 4).
+      mysql:
+        image: mysql:8.0.39
+        env:
+          MYSQL_ROOT_PASSWORD: changeme_root
+          MYSQL_DATABASE: portfolio_remy
+          MYSQL_USER: portfolio_user
+          MYSQL_PASSWORD: changeme
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -u root -pchangeme_root"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          tools: composer:v2
+          coverage: none
+
+      - name: Dépendances Composer
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # Base jetable : les identifiants factices de .env.example suffisent, aucun secret en jeu.
+      - name: Configuration de test (.env)
+        run: |
+          cp .env.example .env
+          sed -i 's/^DB_HOST=.*/DB_HOST=127.0.0.1/' .env
+
+      - name: Toutes les migrations sur une base vide
+        run: php bin/migrate.php
+
+      - name: Deuxième exécution (rien ne doit se rejouer)
+        run: |
+          output="$(php bin/migrate.php)"
+          echo "$output"
+          [[ "$output" == *"Aucune migration en attente"* ]]
+
+      - name: Tests d'intégration (blocage des connexions, sur la vraie base)
+        run: composer test:integration
+
+      - name: Données de test (seed) sur le schéma obtenu
+        run: php bin/seed.php
+
+  # Déploiement continu : seulement un push sur master, une fois les 3 jobs au vert, et si l'interrupteur
+  # DEPLOY_ENABLED (Settings → Secrets and variables → Actions → Variables) vaut true.
+  # Le serveur n'a pas Node.js : les îlots React sont compilés ici et envoyés dans la connexion SSH à bin/deploy.sh.
+  deploy:
+    name: Déploiement OVH
+    needs: [php, islands, migrations]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    # Un déploiement à la fois, jamais interrompu en cours de route.
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Build des îlots React
+        run: |
+          for island in editor gallery-dnd; do
+            (cd "admin-app/$island" && npm ci && npm run build)
+          done
+
+      # Variables du dépôt : DEPLOY_SSH_TARGET (utilisateur@hôte) et DEPLOY_KNOWN_HOSTS (clé publique du serveur,
+      # vérifiée une fois à la main, ligne « hôte ssh-ed25519 AAAA… ») : sans elle, un faux serveur pourrait recevoir le déploiement.
+      - name: Envoi au serveur et mise à jour
+        env:
+          SSH_KEY: ${{ secrets.OVH_DEPLOY_KEY }}
+          SSH_TARGET: ${{ vars.DEPLOY_SSH_TARGET }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tar czf - -C www/assets/admin editor gallery-dnd \
+            | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+                "$SSH_TARGET" "$GITHUB_SHA"

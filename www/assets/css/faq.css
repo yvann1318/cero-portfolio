@@ -1,0 +1,147 @@
+.faq {
+    counter-reset: faq;
+    border-top: 1px solid var(--color-border);
+}
+
+.faq__item {
+    counter-increment: faq;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.faq__question {
+    /* relative : ancre l'entaille de l'apparition (::before). */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: 3rem;
+    padding: var(--space-sm) 0;
+    font-weight: 700;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+    display: none;
+}
+
+/* Chiffre romain gothique, numéroté par le compteur CSS : ornement, la question reste le seul texte lu. */
+.faq__numeral {
+    flex-shrink: 0;
+    min-width: 2.25rem;
+    color: var(--color-ornament);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.faq__numeral::before {
+    content: counter(faq, upper-roman);
+}
+
+/* Fente : la question en sort par en dessous à l'apparition ; sans animation, simple conteneur. */
+.faq__slit {
+    flex: 1;
+    overflow: clip;
+}
+
+.faq__text {
+    display: block;
+}
+
+/* Croix qui pivote en « × » à l'ouverture : le seul indice visuel, le texte reste la question. */
+.faq__question::after {
+    content: "+";
+    flex-shrink: 0;
+    color: var(--color-link-hover);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    transform: rotate(var(--turn, 0deg));
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.faq__item[open] > .faq__question::after {
+    --turn: 45deg;
+}
+
+.faq__question:hover {
+    color: var(--color-link-hover);
+}
+
+.faq__question:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+.faq__answer {
+    padding-bottom: var(--space-sm);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+.faq__answer p {
+    margin: 0;
+}
+
+.faq__empty {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq__question::after {
+        transition: none;
+    }
+}
+
+/*
+ * Apparition de chaque question (--p posé par scroll-scenes.js) : une entaille claire tranche la ligne de gauche à
+ * droite puis refroidit, la question sort de la fente, le chiffre romain se forme et la croix tourne en place.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .has-scroll-scenes .faq.reveal {
+        animation: none;
+    }
+
+    .has-scroll-scenes .faq__item {
+        --cut: clamp(0, var(--p, 0) / 0.45, 1);
+        --cool: clamp(0, (var(--p, 0) - 0.65) / 0.35, 1);
+        --rise: clamp(0, (var(--p, 0) - 0.2) / 0.55, 1);
+        --mark: clamp(0, (var(--p, 0) - 0.1) / 0.6, 1);
+        --spin: clamp(0, (var(--p, 0) - 0.45) / 0.55, 1);
+    }
+
+    .has-scroll-scenes .faq__question::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        left: 0;
+        height: 2px;
+        background: var(--color-ornament);
+        opacity: calc(1 - var(--cool));
+        transform: scaleX(var(--cut));
+        transform-origin: left;
+        pointer-events: none;
+    }
+
+    .has-scroll-scenes .faq__text {
+        transform: translateY(calc((1 - var(--rise)) * 110%)) skewY(calc((1 - var(--rise)) * 6deg));
+    }
+
+    .has-scroll-scenes .faq__numeral {
+        opacity: var(--mark);
+        filter: blur(calc((1 - var(--mark)) * 8px));
+        transform: scale(calc(2.4 - 1.4 * var(--mark)));
+        transform-origin: left center;
+    }
+
+    .has-scroll-scenes .faq__question::after {
+        opacity: var(--spin);
+        transform: rotate(calc((1 - var(--spin)) * -270deg + var(--turn, 0deg))) scale(var(--spin));
+    }
+}

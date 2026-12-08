@@ -1,0 +1,32 @@
+{#
+    Une case par pièce, aussi utilisé pour les pièces chargées ensuite (fragment.html.twig).
+    Lien vers la pièce en grand : sans JavaScript, il ouvre l'image ; avec, la visionneuse l'intercepte.
+    Case carrée (aspect-ratio en CSS) : la place est réservée, aucun saut de mise en page.
+    --k : rang de la case, pour leur arrivée en cascade.
+#}
+{% for image in images %}
+    <li class="piece" data-specimen-item style="--k: {{ loop.index0 }}">
+        <a
+            class="piece__link"
+            href="/uploads/{{ image.filename }}"
+            data-specimen
+            data-id="{{ image.id }}"
+            data-full="/uploads/{{ image.filename }}"
+            data-date="{{ image.createdAt|month_year }}"
+            data-label="{{ image_label(image) }}"
+        >
+            <span class="sr-only">{{ 'Agrandir : '|t }}</span>
+            <img
+                class="piece__image"
+                src="/uploads/{{ image.thumbFilename }}"
+                width="600"
+                height="800"
+                alt="{{ image_alt(image) }}"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+            >
+            <span class="piece__band" aria-hidden="true">{{ image_label(image) ?: 'Voir la pièce'|t }}</span>
+        </a>
+    </li>
+{% endfor %}

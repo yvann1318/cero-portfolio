@@ -1,0 +1,65 @@
+{% extends 'layout/admin.html.twig' %}
+{% import 'components/admin/icon.html.twig' as ui %}
+
+{% block title %}Accueil — Administration{% endblock %}
+
+{% block admin_content %}
+    <header class="admin-page-header">
+        <h1>Bonjour {{ site.name }}</h1>
+        <p>Voici où en est ton site.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        {# Ménage de Gmail (Loi 25) : affiché tant qu'il n'a pas été déclaré fait depuis 3 mois. #}
+        {% if mailboxCleanupDue %}
+            <article class="admin-card dashboard-card--highlight">
+                <p class="dashboard-card__label">{{ ui.icon('clock') }} Ménage de ta boîte Gmail</p>
+                <p class="dashboard-reminder">Supprime de Gmail les messages du site reçus il y a plus de {{ mailboxCleanupMaxAge }} mois. Le site efface ses propres copies tout seul, mais pas celles de ta boîte courriel.</p>
+                <ol class="dashboard-steps">
+                    <li>Dans la recherche Gmail, tape : <code>from:{{ mailboxCleanupSender ?: 'adresse-du-site' }} older_than:{{ mailboxCleanupMaxAge }}m</code></li>
+                    <li>Sélectionne tous les résultats, puis supprime-les.</li>
+                    <li>Vide la corbeille de Gmail.</li>
+                </ol>
+                <form method="post" action="/admin/menage-courriel">
+                    <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+                    <button type="submit" class="btn btn--primary">{{ ui.icon('check') }} C'est fait</button>
+                </form>
+                <p class="admin-hint">Le rappel reviendra dans {{ mailboxCleanupInterval }} mois.</p>
+            </article>
+        {% endif %}
+        {% if site.reviewsEnabled %}
+        <article class="admin-card {{ pendingReviewsCount > 0 ? 'dashboard-card--highlight' }}">
+            <p class="dashboard-card__label">{{ ui.icon('reviews') }} Avis à modérer</p>
+            <p class="dashboard-card__value">{{ pendingReviewsCount }}</p>
+            {% if pendingReviewsCount > 0 %}
+                <a class="btn btn--primary" href="/admin/avis">Modérer {{ pendingReviewsCount > 1 ? 'les avis' : "l'avis" }}</a>
+            {% else %}
+                <p class="admin-hint">Aucun avis en attente.</p>
+                <a class="btn btn--ghost" href="/admin/avis?onglet=publies">Voir les avis publiés</a>
+            {% endif %}
+        </article>
+        {% endif %}
+
+        <article class="admin-card">
+            <p class="dashboard-card__label">{{ ui.icon('images') }} Photos en ligne</p>
+            <p class="dashboard-card__value">
+                {{ galleryCount }}
+                {% if trashedCount > 0 %}<small>+ {{ trashedCount }} dans la corbeille</small>{% endif %}
+            </p>
+            <a class="btn btn--primary" href="/admin/galerie#ajouter">{{ ui.icon('upload') }} Ajouter des photos</a>
+        </article>
+
+        <article class="admin-card">
+            <p class="dashboard-card__label">{{ ui.icon('text') }} Texte de présentation</p>
+            <p class="admin-hint">
+                {% if presentation %}
+                    Modifié le {{ presentation.updatedAt|date_long }}.
+                {% else %}
+                    Pas encore rédigé.
+                {% endif %}
+            </p>
+            <a class="btn btn--ghost" href="/admin/presentation">Modifier le texte</a>
+        </article>
+
+    </div>
+{% endblock %}

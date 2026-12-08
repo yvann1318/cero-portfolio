@@ -1,0 +1,83 @@
+/*
+ * Deux niveaux de tokens :
+ * 1. la palette brute, en noir et blanc seulement (choix du client) : de l'encre (--ink-*) à l'os (--bone),
+ *    en passant par le graphite, la fumée et la cendre ;
+ * 2. les tokens sémantiques (--color-*, --space-*…), les seuls que les composants utilisent.
+ * Contrastes mesurés sur --ink-950 ; les recalculer si une valeur change.
+ */
+:root {
+    /* Canaux RGB : rgb(var(--rgb-bone) / 0.3) donne une transparence sans redéclarer la couleur. */
+    --rgb-ink: 10 10 10;
+    --rgb-bone: 232 226 214;
+    --rgb-ash: 189 183 173;
+    --rgb-graphite: 70 66 62;
+    /* Erreur et succès : réservés aux messages de l'admin (signal fonctionnel pour le tatoueur). */
+    --rgb-error: 255 180 180;
+
+    --ink-950: rgb(var(--rgb-ink));
+    --ink-900: #111110;
+    --smoke-700: #2a2826;
+    --graphite: rgb(var(--rgb-graphite));
+    --smoke-400: #8f897f;
+    --ash: rgb(var(--rgb-ash));
+    --bone: rgb(var(--rgb-bone));
+    --white: #ffffff;
+
+    --color-bg: var(--ink-950);
+    --color-bg-elevated: var(--ink-900);
+    --color-text: var(--bone);
+    --color-text-muted: var(--smoke-400);
+    --color-border: var(--smoke-700);
+    /* Boutons principaux inversés : fond os, texte encre (15,4:1). */
+    --color-accent: var(--bone);
+    --color-accent-hover: var(--ash);
+    --color-on-accent: var(--ink-950);
+    /* Ornements (filets, coutures, barres d'encre, lettrine, chiffres romains) : cendre, 9,9:1 sur le fond. */
+    --color-ornament: var(--ash);
+    --color-link-hover: var(--white);
+    /* Champ invalide : bordure blanche, plus vive que la bordure normale des champs. */
+    --color-invalid: var(--white);
+    --color-overlay: rgb(var(--rgb-ink) / 0.8);
+    --color-error: rgb(var(--rgb-error));
+    --color-success: #9fe6a0;
+
+    --font-display: 'Pirata One', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --font-size-lg: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+    --font-size-h1: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    --font-size-h2: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+    --font-size-display: clamp(5.5rem, 3rem + 12vw, 11rem);
+    --tracking-wide: 0.12em;
+    --tracking-widest: 0.3em;
+
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 6rem;
+
+    /* Univers gothique : angles vifs ; le cercle sert aux pastilles de filtre. */
+    --radius-none: 0;
+    --radius-round: 50%;
+    /* Back-office : un outil, des angles légèrement adoucis. */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+
+    --content-max: 72rem;
+    --reading-max: 46rem;
+    --header-height: 4rem;
+
+    --z-header: 50;
+    --z-overlay: 100;
+
+    --duration-fast: 0.2s;
+    --duration-base: 0.4s;
+    --duration-slow: 0.8s;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
+}

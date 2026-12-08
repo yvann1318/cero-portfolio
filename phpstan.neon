@@ -1,0 +1,8 @@
+parameters:
+    level: 8
+    paths:
+        - src
+        - bin
+        - tests
+        - config
+        - www/index.php

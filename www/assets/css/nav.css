@@ -1,0 +1,420 @@
+html.has-menu-open {
+    overflow: hidden;
+}
+
+.public-header {
+    /* Mêmes points fermé et ouvert : les « gouttes » s'étirent pendant la transition. */
+    --drip-closed: polygon(0 0, 100% 0, 100% 0, 86% 0, 84% 0, 82% 0, 61% 0, 59% 0, 57% 0, 38% 0, 35% 0, 32% 0, 14% 0, 12% 0, 10% 0, 0 0);
+    --drip-open: polygon(0 0, 100% 0, 100% 110%, 86% 110%, 84% 165%, 82% 110%, 61% 112%, 59% 135%, 57% 112%, 38% 110%, 35% 180%, 32% 110%, 14% 112%, 12% 142%, 10% 112%, 0 110%);
+    --drip-open-blood: polygon(0 0, 100% 0, 100% 124%, 86% 124%, 84% 186%, 82% 124%, 61% 126%, 59% 152%, 57% 126%, 38% 124%, 35% 202%, 32% 124%, 14% 126%, 12% 160%, 10% 126%, 0 124%);
+
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    height: var(--header-height);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Couche couleur cendre sous le rideau noir : gouttes ~12 % plus longues, d'où un liseré clair proportionnel. */
+.public-header::after {
+    content: "";
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 0;
+    background: var(--color-ornament);
+    visibility: hidden;
+    clip-path: var(--drip-closed);
+    pointer-events: none;
+}
+
+.public-header.is-menu-open::after {
+    visibility: visible;
+    clip-path: var(--drip-open-blood);
+}
+
+.brand-sigil {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    translate: -50% -50%;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.brand-sigil:focus-visible,
+.menu-toggle:focus-visible,
+.public-nav__link:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+.brand-eye {
+    width: 2.875rem;
+    height: auto;
+    overflow: visible;
+}
+
+.brand-eye__lid {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* public-nav.js donne un écart prévu pour un dessin de 48 unités : × 5,5 pour celui de 272 unités. */
+.brand-eye__iris {
+    transform: translate(calc(var(--look-x, 0px) * 5.5), calc(var(--look-y, 0px) * 5.5));
+}
+
+.brand-eye__pupil {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.brand-sigil:hover .brand-eye__pupil,
+.brand-sigil:focus-visible .brand-eye__pupil {
+    transform: scale(1.15);
+}
+
+.brand-sigil__name {
+    margin-top: -0.25rem;
+    padding-left: 0.3em;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    letter-spacing: 0.3em;
+    line-height: 1;
+}
+
+/* Bouton de langue : à gauche, symétrique du menu (mobile) et du bouton de rendez-vous (grand écran). 44 px de cible tactile. */
+.lang-switch {
+    position: absolute;
+    top: 50%;
+    left: var(--space-xs);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    translate: 0 -50%;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-decoration: none;
+}
+
+.lang-switch:hover {
+    color: var(--color-link-hover);
+}
+
+.lang-switch:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+.menu-toggle {
+    position: absolute;
+    top: 50%;
+    right: var(--space-xs);
+    z-index: 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    translate: 0 -50%;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.menu-toggle__bar {
+    position: absolute;
+    left: 0.625rem;
+    height: 2px;
+    background: var(--color-text);
+}
+
+.menu-toggle__bar:nth-child(1) {
+    top: 1rem;
+    width: 1.5rem;
+    rotate: -4deg;
+}
+
+.menu-toggle__bar:nth-child(2) {
+    top: 1.625rem;
+    width: 1rem;
+    rotate: 3deg;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar {
+    top: 1.3125rem;
+    width: 1.5rem;
+    background: var(--color-ornament);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) {
+    rotate: 45deg;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) {
+    rotate: -45deg;
+}
+
+.public-nav {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    display: grid;
+    align-content: center;
+    align-content: safe center;
+    justify-items: center;
+    gap: var(--space-xs);
+    padding-block: var(--space-md);
+    overflow-y: auto;
+    background: var(--color-bg);
+    z-index: 1;
+    visibility: hidden;
+    clip-path: var(--drip-closed);
+}
+
+.public-header.is-menu-open .public-nav {
+    visibility: visible;
+    clip-path: var(--drip-open);
+}
+
+/* Bouton de rendez-vous : dans le rideau sur mobile, à droite du header sur grand écran.
+   Sélecteurs préfixés par .public-header : ils doivent l'emporter sur a.button-primary (utilities.css). */
+.public-header .header-cta {
+    display: none;
+}
+
+.public-header .public-nav__cta {
+    justify-self: center;
+    margin-top: var(--space-md);
+}
+
+.public-nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.public-nav__list li:nth-child(2) {
+    --i: 1;
+}
+
+.public-nav__list li:nth-child(3) {
+    --i: 2;
+}
+
+.public-nav__list + .public-nav__list {
+    --i-offset: 3;
+}
+
+.public-nav__link {
+    position: relative;
+    display: inline-block;
+    padding: 0.25rem 0.125rem 0.875rem;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.5rem + 3vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+.public-nav__label {
+    display: inline-block;
+}
+
+@media (hover: hover) {
+    .public-nav__link:hover {
+        color: var(--color-link-hover);
+    }
+}
+
+.scroll-thread {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--color-ornament);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+    .scroll-thread {
+        animation: thread-sew linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .brand-eye__lid {
+        animation: eye-blink 7s infinite;
+    }
+
+    .brand-eye__iris {
+        transition: transform 0.15s ease-out;
+    }
+
+    .brand-eye__pupil {
+        transition: transform 0.35s;
+    }
+
+    .menu-toggle__bar {
+        transition: top 0.35s, width 0.35s, rotate 0.35s, background-color 0.35s;
+    }
+
+    /* À la fermeture, visibility attend la fin du rideau avant de masquer les liens. */
+    .public-nav,
+    .public-header::after {
+        transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.3, 1), visibility 0s linear 0.8s;
+    }
+
+    .public-header.is-menu-open .public-nav,
+    .public-header.is-menu-open::after {
+        transition-delay: 0s;
+    }
+
+    .public-nav__list li {
+        opacity: 0;
+        translate: 0 0.75rem;
+        transition: opacity 0.3s, translate 0.3s;
+    }
+
+    .public-header.is-menu-open .public-nav__list li {
+        opacity: 1;
+        translate: 0;
+        transition-delay: calc(0.3s + (var(--i, 0) + var(--i-offset, 0)) * 0.06s);
+    }
+
+    @media (hover: hover) {
+        .public-nav__link:hover .public-nav__label {
+            animation: possessed 0.3s steps(2) infinite;
+        }
+    }
+}
+
+@media (min-width: 56rem) {
+    :root {
+        --header-height: 5.25rem;
+    }
+
+    .menu-toggle,
+    .public-header::after,
+    .public-header .public-nav__cta {
+        display: none;
+    }
+
+    .lang-switch {
+        left: var(--space-md);
+    }
+
+    .public-header .header-cta {
+        position: absolute;
+        top: 50%;
+        right: var(--space-md);
+        z-index: 2;
+        display: inline-block;
+        padding: 0.55rem 0.9rem;
+        font-size: 0.9375rem;
+        translate: 0 -50%;
+    }
+
+    .brand-eye {
+        width: 3.625rem;
+    }
+
+    /* Colonne centrale vide pour l'œil : 1fr de chaque côté garantit un centrage exact. */
+    .public-nav {
+        position: static;
+        grid-template-columns: 1fr 9.5rem 1fr;
+        align-items: center;
+        gap: 0;
+        height: 100%;
+        padding: 0 var(--space-md);
+        overflow: visible;
+        background: none;
+        visibility: visible;
+        clip-path: none;
+        transition: none;
+    }
+
+    .public-nav__list {
+        flex-direction: row;
+        gap: clamp(1rem, 2vw, 1.75rem);
+    }
+
+    .public-nav__list:first-child {
+        justify-self: end;
+    }
+
+    .public-nav__list:last-of-type {
+        grid-column: 3;
+        justify-self: start;
+    }
+
+    .public-nav__list li {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+    .public-nav__link {
+        font-size: 1.25rem;
+    }
+}
+
+/* Entre 56 et 64rem, le bouton du header serre « Contact » : version compacte. */
+@media (min-width: 56rem) and (max-width: 63.99rem) {
+    .public-header .header-cta {
+        right: var(--space-sm);
+        padding: 0.45rem 0.65rem;
+        font-size: 0.8125rem;
+    }
+}
+
+@keyframes eye-blink {
+    0%,
+    93%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    96% {
+        transform: scaleY(0.06);
+    }
+}
+
+@keyframes possessed {
+    0% {
+        transform: translate(0, 0);
+        text-shadow: 2px 0 var(--color-ornament);
+    }
+
+    50% {
+        transform: translate(-1px, 1px) skewX(-6deg);
+        text-shadow: -2px 0 var(--color-ornament);
+    }
+
+    100% {
+        transform: translate(1px, -1px) skewX(4deg);
+        text-shadow: 2px 0 var(--color-ornament);
+    }
+}
+
+@keyframes thread-sew {
+    to {
+        transform: scaleX(1);
+    }
+}

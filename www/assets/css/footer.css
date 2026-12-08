@@ -1,0 +1,120 @@
+.site-footer {
+    /* Largeur du squelette ; la marge du haut laisse la place au crâne qui dépasse du rebord (170 / 400 de sa largeur). */
+    --skeleton-width: clamp(10rem, 8rem + 12vw, 15rem);
+
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
+    margin-top: calc(var(--skeleton-width) * 0.425 + var(--space-md));
+    padding: var(--space-lg) var(--space-sm) var(--space-md);
+    border-top: 1px solid var(--color-border);
+    background: linear-gradient(180deg, var(--color-bg-elevated), var(--color-bg));
+    text-align: center;
+}
+
+/*
+ * Squelette agrippé au filet du haut : la ligne y = 170 de son dessin (le rebord) tombe pile sur la bordure,
+ * le crâne dépasse au-dessus, les doigts passent par-dessus le pied de page. Couleurs reprises de la charte.
+ */
+.footer-skeleton {
+    --ink: var(--color-bg);
+    --accent: var(--bone);
+
+    position: absolute;
+    top: calc(var(--skeleton-width) * -0.425);
+    /* Sur la droite : le crâne guette depuis le coin, le nom du tatoueur reste seul au centre. */
+    right: clamp(0.5rem, 6vw, 6rem);
+    width: var(--skeleton-width);
+    height: auto;
+    aspect-ratio: 400 / 220;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.site-footer__brand {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2xs);
+}
+
+.site-footer__eye {
+    width: 3rem;
+    aspect-ratio: 272 / 219;
+}
+
+.site-footer__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.site-footer__region {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+}
+
+/* Cible tactile de 44 px (WCAG 2.5.5) autour du logo. */
+.site-footer__instagram {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.site-footer__instagram-icon {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-footer__instagram-icon {
+        transition: scale var(--duration-fast) var(--ease-out);
+    }
+
+    .site-footer__instagram:hover .site-footer__instagram-icon {
+        scale: 1.1;
+    }
+}
+
+.site-footer__instagram:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+.site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-md);
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-sm);
+}
+
+.site-footer__links a {
+    color: var(--color-text);
+    text-decoration-color: rgb(var(--rgb-bone) / 0.4);
+    text-underline-offset: 0.2em;
+}
+
+.site-footer__links a:hover {
+    color: var(--color-link-hover);
+}
+
+.site-footer__links a:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+.site-footer__copyright {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}

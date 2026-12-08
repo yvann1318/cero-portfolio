@@ -1,0 +1,317 @@
+{% extends 'layout/public.html.twig' %}
+
+{% set seo_title = '%brand% — Tatoueur gothique et horreur à %region%'|t({'%brand%': site.brand, '%region%': site.region}) %}
+{% set seo_description = 'Tatoueur gothique et horreur à %region% : pièces dark, blackwork et grand format sur rendez-vous.'|t({'%region%': site.region}) %}
+
+{% block title %}{{ seo_title }}{% endblock %}
+
+{% block meta_description %}{{ seo_description }}{% endblock %}
+
+{% block meta %}
+    <link rel="canonical" href="{{ site.url }}{{ url('/') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.brand }}">
+    {% if sharedPhoto %}
+        {# Lien ?photo=id partagé : l'aperçu (story, message) montre la pièce elle-même. #}
+        <meta property="og:title" content="{{ '%alt% par %name%'|t({'%alt%': image_alt(sharedPhoto), '%name%': site.name}) }}">
+        <meta property="og:url" content="{{ site.url }}{{ url('/?photo=' ~ sharedPhoto.id) }}">
+    {% else %}
+        <meta property="og:title" content="{{ seo_title }}">
+        <meta property="og:url" content="{{ site.url }}{{ url('/') }}">
+    {% endif %}
+    <meta property="og:description" content="{{ seo_description }}">
+    <meta property="og:locale" content="{{ lang() == 'en' ? 'en_CA' : 'fr_CA' }}">
+    <meta property="og:locale:alternate" content="{{ lang() == 'en' ? 'fr_CA' : 'en_CA' }}">
+    {% if ogImage %}
+        <meta property="og:image" content="{{ site.url }}{{ ogImage }}">
+        <meta property="og:image:alt" content="{{ image_alt(sharedPhoto ?? coverImage) }}">
+    {% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{{ schemaOrgJson|raw }}</script>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('/assets/css/hero.css') }}">
+    <link rel="stylesheet" href="{{ asset('/assets/css/gallery-grid.css') }}">
+    <link rel="stylesheet" href="{{ asset('/assets/css/highlights.css') }}">
+    <link rel="stylesheet" href="{{ asset('/assets/css/presentation.css') }}">
+    {% if site.reviewsEnabled %}
+        <link rel="stylesheet" href="{{ asset('/assets/css/reviews.css') }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ asset('/assets/css/faq.css') }}">
+    <link rel="stylesheet" href="{{ asset('/assets/css/contact.css') }}">
+    <link rel="stylesheet" href="{{ asset('/assets/css/opening.css') }}">
+    <script src="{{ asset('/assets/js/opening-early.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+    {% import 'components/ornament.html.twig' as ornament %}
+    {% include 'components/hero.html.twig' %}
+
+    <section id="presentation" class="section section--presentation">
+        {% if presentation %}
+            {# Planche de flash clouée au mur : elle tombe en se balançant puis deux clous la fixent, au rythme du défilement (presentation.css). #}
+            {% set sprite = asset('/assets/images/ornaments.svg') %}
+            <div class="presentation" data-progress data-progress-edge="top" data-progress-start="0.95" data-progress-end="0.4">
+                <div class="presentation__hang">
+                    <div class="presentation__sheet">
+                        <h2 class="ornate-title ink-title" data-progress data-progress-start="0.95" data-progress-end="0.6">{{ presentation.title }}</h2>
+                        {# Mot à mot, le texte s'imprime à l'encre pendant qu'il traverse le haut de l'écran (scroll-scenes.js). #}
+                        <div class="presentation__body prose" data-ink-words data-progress data-progress-start="0.85" data-progress-end="0.5">{{ presentation.contentHtml|raw }}</div>
+                    </div>
+                    {% for nail in [{side: 'left', x: '9%', r: -10, at: 0.5}, {side: 'right', x: '91%', r: 12, at: 0.66}] %}
+                        <svg class="presentation__nail" style="--x: {{ nail.x }}; --at: {{ nail.at }}" viewBox="-16 -38 40 68" aria-hidden="true" focusable="false">
+                            <defs><clipPath id="nail-clip-{{ nail.side }}"><rect x="-20" y="-90" width="40" height="90"/></clipPath></defs>
+                            <path class="presentation__nail-shadow" d="M-1 -1.2 L1.2 1.2 L17 14 L14 17.5 Z"/>
+                            <ellipse class="presentation__nail-shadow" cx="16.5" cy="16.5" rx="5" ry="2" transform="rotate(40 16.5 16.5)"/>
+                            <ellipse class="presentation__nail-crater" rx="4.8" ry="3.4"/>
+                            <ellipse class="presentation__nail-hole" rx="3" ry="2.1"/>
+                            <g transform="rotate({{ nail.r }})">
+                                <g clip-path="url(#nail-clip-{{ nail.side }})">
+                                    <g class="presentation__nail-body"><use href="{{ sprite }}#nail" x="-10" y="-31" width="20" height="62"/></g>
+                                </g>
+                                <path class="presentation__nail-lip" d="M-3.6 0.3 Q0 2.6 3.6 0.3" stroke-width="1.3" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+    {% include 'components/nail-divider.html.twig' %}
+
+    <section
+        id="galerie"
+        class="section section--gallery gallery"
+        data-gallery
+        data-fragment-url="{{ url('/galerie/pieces') }}"
+        data-home-url="{{ url('/') }}"
+        data-i18n-shown="{{ '%shown% réalisations affichées sur %total%'|t }}"
+        data-i18n-remaining-one="{{ '%n% restante'|t }}"
+        data-i18n-remaining-many="{{ '%n% restantes'|t }}"
+        data-i18n-load-error="{{ 'Impossible de charger les réalisations. Réessayez dans un instant.'|t }}"
+        data-i18n-copied="{{ 'Lien copié'|t }}"
+        data-i18n-copy-failed="{{ "Copie impossible : copiez l'adresse de la page."|t }}"
+    >
+        <p class="sr-only" data-gallery-status aria-live="polite">{{ '%shown% réalisations affichées sur %total%'|t({'%shown%': gallery.shown, '%total%': gallery.total}) }}</p>
+
+        {% include 'public/gallery/_meta.html.twig' %}
+
+        {# Le titre se forme à la molette, lettre par lettre (gallery.css) ; fini quand il atteint le milieu de l'écran. #}
+        {% set galleryTitle = 'Galerie'|t %}
+        <header class="gallery-intro" data-progress data-progress-edge="top" data-progress-start="0.95" data-progress-end="0.45">
+            <p class="gallery-intro__kicker">{{ 'Portfolio'|t }}</p>
+            <h2 class="gallery-intro__title" style="--n: {{ galleryTitle|length }}">
+                <span class="sr-only">{{ galleryTitle }}</span>
+                {%- for letter in galleryTitle|split('') -%}
+                    <span class="gallery-intro__letter" aria-hidden="true" style="--i: {{ loop.index0 }}">{{ letter }}</span>
+                {%- endfor -%}
+            </h2>
+            {{ ornament.symbol('ink-bars', 'gallery-intro__bars') }}
+        </header>
+
+        {% include 'components/highlights.html.twig' %}
+
+        {# Grille façon Instagram : au survol, l'encre monte du bas avec le style de la pièce (gallery-grid.css). #}
+        <ul class="gallery-grid" role="list" aria-label="{{ 'Réalisations'|t }}" data-gallery-grid>
+            {% include 'public/gallery/_items.html.twig' with {images: gallery.images} only %}
+        </ul>
+
+        <p class="gallery-empty" data-gallery-empty {% if gallery.total > 0 %}hidden{% endif %}>
+            {{ "Aucune réalisation pour l'instant."|t }}
+        </p>
+
+        <div class="gallery-more" data-gallery-more {% if not gallery.hasMore %}hidden{% endif %}>
+            <a class="button-ghost gallery-more__button" href="{{ gallery.hasMore ? url('/?' ~ gallery.nextQuery ~ '#galerie') : '#galerie' }}" data-gallery-more-link>
+                {{ 'Voir plus de réalisations'|t }}
+            </a>
+        </div>
+    </section>
+
+    {% include 'components/nail-divider.html.twig' %}
+
+    {# Masqué tant que Site::reviewsEnabled() renvoie false. #}
+    {% if site.reviewsEnabled %}
+    <section id="avis" class="section section--reviews">
+        <h2 class="ornate-title ink-title" data-progress data-progress-start="0.95" data-progress-end="0.6">{{ 'Avis clients'|t }}</h2>
+        <p class="reviews__policy">{{ 'Tous les avis sont publiés, positifs comme négatifs, sauf ceux qui sont injurieux, hors sujet ou manifestement faux.'|t }}</p>
+
+        {# Tous les avis approuvés, du plus récent au plus ancien : aucun tri trompeur (Loi sur la protection du consommateur). #}
+        {% if reviews %}
+            {# Carrousel sur une ligne : flèches (reviews.js), glisser au doigt, ou clavier une fois la zone sélectionnée. #}
+            {# À l'arrivée, les cartes sont distribuées une à une comme des cartes de tarot (data-progress, scroll-scenes.js). #}
+            <div class="reviews-carousel reveal" data-carousel data-progress data-progress-start="0.95" data-progress-end="0.55">
+                <ul class="reviews" role="list" tabindex="0" aria-label="{{ 'Avis clients : faites défiler horizontalement'|t }}" data-carousel-track>
+                    {% for review in reviews %}
+                        <li class="reviews__item" style="--k: {{ loop.index0 }}">{% include 'components/review-card.html.twig' %}</li>
+                    {% endfor %}
+                </ul>
+                <div class="reviews__controls" data-carousel-controls hidden>
+                    <button type="button" class="reviews__arrow" data-carousel-prev aria-label="{{ 'Avis précédents'|t }}">
+                        {{ ornament.symbol('arrow-left', 'reviews__arrow-icon') }}
+                    </button>
+                    <button type="button" class="reviews__arrow" data-carousel-next aria-label="{{ 'Avis suivants'|t }}">
+                        {{ ornament.symbol('arrow-right', 'reviews__arrow-icon') }}
+                    </button>
+                </div>
+            </div>
+        {% else %}
+            <p class="reviews__empty">{{ 'Aucun avis pour le moment.'|t }}</p>
+        {% endif %}
+
+        <p class="reviews__actions"><a href="{{ url('/avis') }}" class="button-ghost">{{ 'Laisser un avis'|t }}</a></p>
+    </section>
+
+    {% include 'components/nail-divider.html.twig' %}
+    {% endif %}
+
+    <section id="faq" class="section section--reading">
+        <h2 class="ornate-title ink-title" data-progress data-progress-start="0.95" data-progress-end="0.6">{{ 'Questions fréquentes'|t }}</h2>
+        {% if faqItems %}
+            {# <details> natif : se déplie au clic et au clavier, sans JavaScript, et annoncé comme repliable par les lecteurs d'écran. #}
+            {# À l'arrivée, chaque question sort d'une entaille rouge, son chiffre romain se forme (data-progress, scroll-scenes.js). #}
+            <div class="faq reveal">
+                {% for item in faqItems %}
+                    <details class="faq__item" data-progress data-progress-start="1" data-progress-end="0.75">
+                        <summary class="faq__question">
+                            {# Chiffre romain décoratif (compteur CSS), ignoré des lecteurs d'écran. #}
+                            <span class="faq__numeral" aria-hidden="true"></span>
+                            <span class="faq__slit"><span class="faq__text">{{ item.question }}</span></span>
+                        </summary>
+                        <div class="faq__answer"><p>{{ item.answer|nl2br }}</p></div>
+                    </details>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="faq__empty">{{ 'Les questions fréquentes arrivent bientôt. En attendant, posez la vôtre avec le formulaire de contact.'|t }}</p>
+        {% endif %}
+    </section>
+
+    <section id="contact" class="section section--contact">
+        {# Apparition calme (scroll-scenes.js) : la plaque se grave, les champs arrivent un à un, le bouton tombe comme un cachet. #}
+        {# Pas de frisson ici : un champ qui reçoit le focus s'affiche aussitôt en entier (contact.css). #}
+        <div class="contact-card reveal" data-progress data-progress-edge="top" data-progress-start="1" data-progress-end="0.55">
+            <h2 class="ornate-title ink-title" data-progress data-progress-start="0.95" data-progress-end="0.6">{{ 'Contact'|t }}</h2>
+            <p class="contact-card__hint">{{ 'Tous les champs sont obligatoires, sauf mention contraire.'|t }}</p>
+
+            {% if contactStatus == "merci" %}
+                <p class="form-success" role="status">{{ 'Message envoyé, merci ! Nous vous répondrons rapidement.'|t }}</p>
+            {% elseif contactStatus == "erreur" %}
+                <p class="form-error" role="alert">{{ 'Une erreur est survenue, merci de réessayer.'|t }}</p>
+            {% elseif contactStatus == "limite" %}
+                <p class="form-error" role="alert">{{ 'Vous avez déjà envoyé plusieurs messages. Merci de réessayer dans une heure.'|t }}</p>
+            {% endif %}
+
+            <form method="post" action="{{ url('/contact') }}" class="contact-form">
+                <input type="hidden" name="csrf_token" value="{{ contactCsrfToken }}">
+
+                <div class="form-field form-field--honeypot" aria-hidden="true">
+                    <label for="website">{{ 'Site web (ne pas remplir)'|t }}</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="form-field" data-progress data-progress-start="1" data-progress-end="0.82">
+                    <label for="name">{{ 'Nom'|t }}</label>
+                    <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
+                </div>
+
+                <div class="form-field" data-progress data-progress-start="1" data-progress-end="0.82">
+                    <label for="email">{{ 'Courriel'|t }}</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+                </div>
+
+                <div class="form-field form-field--wide" data-progress data-progress-start="1" data-progress-end="0.82">
+                    <label for="phone">{{ 'Téléphone (optionnel)'|t }}</label>
+                    <div class="phone-field">
+                        <div class="country-select-wrapper">
+                            <span class="country-select-display" data-country-display aria-hidden="true"></span>
+                            <select
+                                id="phone_country_code"
+                                name="phone_country_code"
+                                class="country-select"
+                                data-country-select
+                            >
+                                {% for country in countryCodes %}
+                                    <option
+                                        value="{{ country.code }}"
+                                        data-flag="{{ country.flag }}"
+                                        {{ country.name == 'Canada' ? 'selected' : '' }}
+                                    >{{ country.name|t }} ({{ country.code }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone_number"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            placeholder="5145551234"
+                            autocomplete="tel-national"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-field form-field--wide" data-progress data-progress-start="1" data-progress-end="0.82">
+                    <label for="message">{{ 'Votre projet'|t }}</label>
+                    <textarea id="message" name="message" rows="6" required maxlength="5000" aria-describedby="message-hint" placeholder="{{ 'Décrivez votre projet : idée, zone du corps, taille approximative, disponibilités...'|t }}"></textarea>
+                    {# Loi 25 : la santé est un renseignement sensible, il ne doit pas transiter par ce formulaire. #}
+                    <p id="message-hint" class="form-hint">{{ "N'indiquez aucune information de santé (allergies, traitements, grossesse…) : on en parlera de vive voix au rendez-vous."|t }}</p>
+                </div>
+
+                <div class="form-field form-field--checkbox form-field--wide" data-progress data-progress-start="1" data-progress-end="0.82">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">{{ "J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la"|t }} <a href="{{ url('/politique-de-confidentialite') }}">{{ 'politique de confidentialité'|t }}</a>.</label>
+                </div>
+
+                <button type="submit" class="button-primary contact-form__submit" data-progress data-progress-start="1" data-progress-end="0.85">{{ 'Envoyer'|t }}</button>
+            </form>
+        </div>
+    </section>
+
+    <dialog
+        class="viewer"
+        data-viewer
+        aria-label="{{ 'Visionneuse de la galerie'|t }}"
+        {% if sharedPhoto %}
+            data-shared-id="{{ sharedPhoto.id }}"
+            data-shared-full="/uploads/{{ sharedPhoto.filename }}"
+            data-shared-thumb="/uploads/{{ sharedPhoto.thumbFilename }}"
+            data-shared-alt="{{ image_alt(sharedPhoto) }}"
+            data-shared-label="{{ image_label(sharedPhoto) }}"
+            data-shared-date="{{ sharedPhoto.createdAt|month_year }}"
+        {% endif %}
+    >
+        <button type="button" class="viewer__close" data-viewer-close>
+            <span class="viewer__close-bar"></span>
+            <span class="viewer__close-bar"></span>
+            <span class="sr-only">{{ 'Fermer'|t }}</span>
+        </button>
+        <figure class="viewer__stage" data-viewer-stage>
+            <img class="viewer__image" data-viewer-image src="" alt="" draggable="false">
+            <figcaption class="viewer__caption">
+                <span class="viewer__meta" aria-live="polite">
+                    <span class="viewer__label" data-viewer-label></span>
+                    <span class="viewer__date" data-viewer-date></span>
+                    <span class="viewer__count" data-viewer-count></span>
+                </span>
+                <button type="button" class="viewer__share" data-viewer-share>{{ 'Partager'|t }}</button>
+                <span class="viewer__share-status" data-viewer-share-status role="status"></span>
+            </figcaption>
+        </figure>
+        <button type="button" class="viewer__nav viewer__nav--prev" data-viewer-prev aria-label="{{ 'Pièce précédente'|t }}">‹</button>
+        <button type="button" class="viewer__nav viewer__nav--next" data-viewer-next aria-label="{{ 'Pièce suivante'|t }}">›</button>
+    </dialog>
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="{{ asset('/assets/js/gallery/main.js') }}"></script>
+    <script src="{{ asset('/assets/js/phone-country.js') }}" defer></script>
+    {% if site.reviewsEnabled %}
+        <script src="{{ asset('/assets/js/reviews.js') }}" defer></script>
+    {% endif %}
+    <script src="{{ asset('/assets/js/opening.js') }}" defer></script>
+    <script src="{{ asset('/assets/js/scroll-scenes.js') }}" defer></script>
+{% endblock %}

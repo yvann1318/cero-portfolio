@@ -1,0 +1,75 @@
+{% import 'components/ornament.html.twig' as ornament %}
+{% set forest = asset('/assets/images/forest.svg') %}
+
+{# Scène d'ouverture : sans JavaScript ou en mouvement réduit, l'accueil s'affiche directement (opening.js active la scène). #}
+<div class="opening" data-opening>
+    <div class="opening__stage" data-opening-stage>
+        <section id="accueil" class="hero">
+            <div class="hero__backdrop" aria-hidden="true"></div>
+            {# Forêt morte devant la lune : arbres du sprite forest.svg sur trois plans, du loin (brume) au premier plan (noir), #}
+            {# chacun balancé par le vent à son rythme (hero.css). Décoratif. #}
+            <div class="hero__forest" aria-hidden="true">
+                <svg class="hero__tree hero__tree--far" viewBox="0 0 427 739" focusable="false" style="--x: 34%; --h: 58%; --base: 0.543; --sway-duration: 6.2s; --sway-delay: -1.3s"><use href="{{ forest }}#tree-3"></use></svg>
+                <svg class="hero__tree hero__tree--far" viewBox="0 0 479 848" focusable="false" style="--x: 44%; --h: 52%; --base: 0.57; --sway-duration: 5.4s; --sway-delay: -3.1s"><use href="{{ forest }}#tree-6"></use></svg>
+                <svg class="hero__tree hero__tree--far" viewBox="0 0 451 866" focusable="false" style="--x: 56%; --h: 62%; --base: 0.437; --sway-duration: 6.8s; --sway-delay: -0.4s"><use href="{{ forest }}#tree-1"></use></svg>
+                <svg class="hero__tree hero__tree--far" viewBox="0 0 485 768" focusable="false" style="--x: 68%; --h: 55%; --base: 0.472; --sway-duration: 5.8s; --sway-delay: -2.2s"><use href="{{ forest }}#tree-4"></use></svg>
+                <svg class="hero__tree hero__tree--far" viewBox="0 0 565 870" focusable="false" style="--x: 80%; --h: 60%; --base: 0.598; --sway-duration: 6.4s; --sway-delay: -4s"><use href="{{ forest }}#tree-2"></use></svg>
+                <svg class="hero__tree hero__tree--far" viewBox="0 0 455 880" focusable="false" style="--x: 93%; --h: 57%; --base: 0.442; --sway-duration: 5.6s; --sway-delay: -1.8s"><use href="{{ forest }}#tree-5"></use></svg>
+                <div class="hero__mist"></div>
+                <svg class="hero__tree hero__tree--mid" viewBox="0 0 455 880" focusable="false" style="--x: 47%; --h: 80%; --base: 0.442; --sway-duration: 7.4s; --sway-delay: -2.6s"><use href="{{ forest }}#tree-5"></use></svg>
+                <svg class="hero__tree hero__tree--mid" viewBox="0 0 565 870" focusable="false" style="--x: 63%; --h: 88%; --base: 0.598; --sway-duration: 6.9s; --sway-delay: -0.9s"><use href="{{ forest }}#tree-2"></use></svg>
+                <svg class="hero__tree hero__tree--mid" viewBox="0 0 479 848" focusable="false" style="--x: 78%; --h: 84%; --base: 0.57; --sway-duration: 7.8s; --sway-delay: -3.7s"><use href="{{ forest }}#tree-6"></use></svg>
+                <svg class="hero__tree hero__tree--mid" viewBox="0 0 427 739" focusable="false" style="--x: 96%; --h: 82%; --base: 0.543; --sway-duration: 7.1s; --sway-delay: -1.5s"><use href="{{ forest }}#tree-3"></use></svg>
+                <svg class="hero__tree hero__tree--near" viewBox="0 0 451 866" focusable="false" style="--x: 58%; --h: 118%; --base: 0.437; --sway-duration: 8.6s; --sway-delay: -4.4s"><use href="{{ forest }}#tree-1"></use></svg>
+                <svg class="hero__tree hero__tree--near" viewBox="0 0 485 768" focusable="false" style="--x: 86%; --h: 128%; --base: 0.472; --sway-duration: 9.2s; --sway-delay: -2s"><use href="{{ forest }}#tree-4"></use></svg>
+            </div>
+            <div class="hero__shade" aria-hidden="true"></div>
+
+            <div class="hero__content">
+                {# Un seul h1 qui porte le métier et la région : c'est la requête « tatoueur + ville » visée par le SEO local. #}
+                <h1 class="hero__title">
+                    <span class="hero__kicker">{{ 'Tatoueur · %region%'|t({'%region%': site.region}) }}</span>
+                    {# Logo dessiné par le tatoueur ; son texte alternatif garde le nom dans le h1 (SEO, lecteurs d'écran). #}
+                    <span class="hero__name"><img class="hero__logo" src="{{ asset('/assets/images/logo-cero.webp') }}" alt="{{ site.name }}" width="900" height="645" fetchpriority="high"></span>
+                </h1>
+
+                {{ ornament.symbol('ink-bars', 'hero__bars') }}
+
+                {% if accueil %}
+                    <div class="hero__tagline">{{ accueil.contentHtml|raw }}</div>
+                {% endif %}
+
+                <div class="hero__actions">
+                    <a class="button-primary has-lure" href="#contact">{{ 'Prendre rendez-vous'|t }}{% include 'components/creature-lure.html.twig' with {left: 'rabbit'} only %}</a>
+                    <a class="button-ghost" href="#galerie">{{ 'Voir mes pièces'|t }}</a>
+                </div>
+
+                <a class="hero__instagram" href="{{ site.instagramUrl }}" rel="me noopener" target="_blank">
+                    <img class="hero__instagram-icon" src="{{ asset('/assets/images/instagram.svg') }}" alt="" width="24" height="24">
+                    <span>@{{ site.instagramHandle }}</span>
+                    <span class="sr-only">{{ ' sur Instagram (nouvel onglet)'|t }}</span>
+                </a>
+            </div>
+
+            <div class="hero__cue" aria-hidden="true">
+                <span>{{ 'Défiler'|t }}</span>
+                <i class="hero__thread"></i>
+            </div>
+        </section>
+
+        {# L'œil du logo en grand : décoratif, le texte de l'accueil reste lisible par Google et les lecteurs d'écran. #}
+        <div class="opening__veil" aria-hidden="true">
+            {# Version complète de l'oeil (eye.svg) : la pupille se dilate avec --dilate, posée par opening.js. #}
+            <svg class="opening__eye" viewBox="0 0 360 300" focusable="false">
+                <g class="opening__wake">
+                    <use href="{{ asset('/assets/images/eye.svg') }}#eye-full"></use>
+                </g>
+            </svg>
+
+            <div class="hero__cue opening__cue">
+                <span>{{ 'Défiler'|t }}</span>
+                <i class="hero__thread"></i>
+            </div>
+        </div>
+    </div>
+</div>

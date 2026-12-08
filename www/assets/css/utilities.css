@@ -1,0 +1,114 @@
+/* .button-primary (base.css) vise les <button> : on l'étend aux liens et on ajoute sa variante discrète. */
+a.button-primary,
+.button-ghost {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
+
+.button-ghost {
+    border: 1px solid rgb(var(--rgb-bone) / 0.5);
+    color: var(--color-text);
+}
+
+.button-ghost:hover {
+    border-color: var(--color-text);
+    background: rgb(var(--rgb-bone) / 0.06);
+    color: var(--color-text);
+}
+
+a.button-primary:focus-visible,
+.button-ghost:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+.ornament {
+    display: block;
+    fill: currentColor;
+}
+
+.section--reading {
+    max-width: var(--reading-max);
+}
+
+/* Texte riche issu de l'éditeur (déjà assaini par HTMLPurifier) : présentation, FAQ, pages légales. */
+.prose {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    line-height: 1.8;
+}
+
+.prose > :first-child {
+    margin-top: 0;
+}
+
+.prose > :last-child {
+    margin-bottom: 0;
+}
+
+.prose p {
+    margin: 0 0 1.1em;
+}
+
+.prose h2,
+.prose h3 {
+    margin: 1.6em 0 0.6em;
+    font-size: 1.5em;
+    letter-spacing: 0.04em;
+}
+
+.prose h3 {
+    font-size: 1.25em;
+}
+
+.prose a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-ornament);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+    color: var(--color-link-hover);
+}
+
+.prose ul,
+.prose ol {
+    margin: 0 0 1.1em;
+    padding-left: 1.5em;
+}
+
+.prose ul {
+    list-style-type: "†  ";
+}
+
+.prose li::marker {
+    color: var(--color-ornament);
+}
+
+/* Apparition au défilement, sans JS : les navigateurs sans animation-timeline affichent simplement le contenu. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .reveal {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+        }
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 2rem;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0;
+    }
+}

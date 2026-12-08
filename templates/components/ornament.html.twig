@@ -1,0 +1,6 @@
+{# Symboles de www/assets/images/ornaments.svg : un seul fichier en cache, coloré par currentColor et les variables CSS. #}
+{% macro symbol(name, class) %}
+    <svg class="ornament ornament--{{ name }} {{ class|default('') }}" aria-hidden="true" focusable="false">
+        <use href="{{ asset('/assets/images/ornaments.svg') }}#{{ name }}"></use>
+    </svg>
+{% endmacro %}

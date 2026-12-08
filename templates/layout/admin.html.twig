@@ -1,0 +1,87 @@
+{% extends 'layout/base.html.twig' %}
+{% import 'components/admin/icon.html.twig' as ui %}
+{% import 'components/ornament.html.twig' as ornament %}
+
+{% block body_class %}admin{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('/assets/css/admin.css') }}">
+{% endblock %}
+
+{% block header %}
+    <header class="admin-topbar">
+        <a class="admin-topbar__brand" href="/admin">
+            {{ ornament.symbol('eye', 'admin-topbar__eye') }}
+            <span>{{ site.name }}</span>
+            <small>Admin</small>
+        </a>
+
+        <div class="admin-topbar__actions">
+            <a class="admin-icon-button" href="/" target="_blank" rel="noopener">
+                {{ ui.icon('external') }}
+                <span class="admin-icon-button__label">Voir le site</span>
+                <span class="sr-only"> (nouvel onglet)</span>
+            </a>
+            <form method="post" action="/deconnexion">
+                <input type="hidden" name="csrf_token" value="{{ logoutCsrfToken }}">
+                <button type="submit" class="admin-icon-button">
+                    {{ ui.icon('logout') }}
+                    <span class="admin-icon-button__label">Déconnexion</span>
+                </button>
+            </form>
+        </div>
+    </header>
+{% endblock %}
+
+{% block content %}
+    {% block admin_content %}{% endblock %}
+
+    {# Messages courts (« Avis publié », « Enregistré ») : serveur après redirection, ou îlots JS via l'événement admin:toast. #}
+    <div class="admin-toast" data-toast role="status" aria-live="polite" {% if not flash %}hidden{% endif %}>
+        {% if flash %}
+            <span class="admin-toast__text admin-toast__text--{{ flash.type }}">{{ flash.message }}</span>
+        {% endif %}
+    </div>
+
+    {# Confirmation avant une action irréversible : déclenchée par data-confirm sur un formulaire (admin.js). #}
+    <dialog class="admin-dialog" data-confirm-dialog aria-labelledby="confirm-title">
+        <form method="dialog" class="admin-dialog__body">
+            <p id="confirm-title" class="admin-dialog__title" data-confirm-message></p>
+            <div class="admin-dialog__actions">
+                <button type="submit" value="cancel" class="btn btn--ghost">Annuler</button>
+                <button type="submit" value="confirm" class="btn btn--danger" data-confirm-button>Confirmer</button>
+            </div>
+        </form>
+    </dialog>
+{% endblock %}
+
+{% block site_footer %}
+    {% set tabs = [
+        {id: 'accueil', href: '/admin', label: 'Accueil', icon: 'home'},
+        {id: 'galerie', href: '/admin/galerie', label: 'Galerie', icon: 'images'},
+        {id: 'presentation', href: '/admin/presentation', label: 'Présentation', icon: 'text'},
+        {id: 'avis', href: '/admin/avis', label: 'Avis', icon: 'reviews'},
+        {id: 'faq', href: '/admin/faq', label: 'FAQ', icon: 'faq'},
+    ] %}
+    {% set tabs = tabs|filter(tab => tab.id != 'avis' or site.reviewsEnabled) %}
+    {# Barre d'onglets en bas sur téléphone (à portée de pouce), barre latérale sur grand écran. #}
+    <nav class="admin-tabbar" aria-label="Navigation de l'administration">
+        <ul role="list">
+            {% for tab in tabs %}
+                <li>
+                    <a class="admin-tab" href="{{ tab.href }}" {% if tab.id == adminSection %}aria-current="page"{% endif %}>
+                        {{ ui.icon(tab.icon) }}
+                        <span class="admin-tab__label">{{ tab.label }}</span>
+                        {% if tab.id == 'avis' and pendingReviewsCount > 0 %}
+                            <span class="admin-tab__badge">{{ pendingReviewsCount }}<span class="sr-only"> en attente</span></span>
+                        {% endif %}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block nav_script %}
+    <script src="{{ asset('/assets/js/admin.js') }}" defer></script>
+{% endblock %}

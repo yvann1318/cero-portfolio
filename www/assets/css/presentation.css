@@ -1,0 +1,164 @@
+/* Sur mobile, la planche a déjà sa propre marge intérieure : on réduit celle de la section. */
+.section--presentation {
+    padding-inline: var(--space-sm);
+}
+
+@media (min-width: 48rem) {
+    .section--presentation {
+        padding-inline: var(--space-md);
+    }
+}
+
+/*
+ * Planche de flash clouée au mur. Papier fumé (cendre et graphite) à peine éclairé au centre, bords brûlés et
+ * pointillés qui se fondent dans le noir : la feuille sort de l'ombre au lieu de faire un aplat clair.
+ * Texte à l'encre : environ 8:1 au centre, plus de 6:1 sur toute la zone de texte.
+ */
+.presentation {
+    --tilt: -0.8deg;
+    --nail-length: 3.4rem;
+
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-top: 1rem;
+    filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 0.75));
+}
+
+.presentation__hang {
+    position: relative;
+    transform-origin: 50% 0;
+    rotate: var(--tilt);
+}
+
+.presentation__sheet {
+    --color-text: var(--ink-950);
+    --color-ornament: var(--graphite);
+    --color-link-hover: var(--graphite);
+
+    position: relative;
+    padding: clamp(2.75rem, 6vw, 4rem) clamp(1.75rem, 7vw, 4.5rem);
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgb(var(--rgb-bone) / 0.32), transparent 75%),
+        linear-gradient(rgb(var(--rgb-graphite) / 0.3), rgb(var(--rgb-graphite) / 0.3)),
+        var(--ash);
+    /* Bords brûlés : l'ombre reste dans la marge intérieure, le texte garde son contraste. */
+    box-shadow: inset 0 0 clamp(1.5rem, 4vw, 3rem) clamp(0.25rem, 1vw, 0.75rem) rgb(var(--rgb-ink) / 0.7);
+    color: var(--color-text);
+    /* Bords déchirés : petites dents irrégulières, jamais assez profondes pour toucher le texte. */
+    clip-path: polygon(
+        0 1.5%, 6% 0, 14% 1.2%, 23% 0.2%, 33% 1%, 45% 0, 58% 1.4%, 70% 0.1%, 82% 1%, 92% 0, 100% 1.2%,
+        99.2% 22%, 100% 45%, 99% 70%, 100% 98.5%,
+        90% 100%, 78% 98.8%, 64% 100%, 50% 98.6%, 36% 100%, 22% 98.9%, 10% 100%, 0 98.6%,
+        0.8% 72%, 0 48%, 0.7% 24%
+    );
+}
+
+/* Ombrage en pointillés (dotwork) qui gagne les bords, comme un dégradé tatoué à l'aiguille. */
+.presentation__sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--rgb-ink) / 0.8);
+    /* La texture dotwork du site sert de pochoir, limitée aux bords par le dégradé : deux masques croisés. */
+    mask:
+        url('/assets/images/dotwork.svg') 0 0 / 90px repeat,
+        radial-gradient(ellipse at 50% 45%, transparent 58%, #000 100%);
+    mask-composite: intersect;
+    pointer-events: none;
+}
+
+/* Filet d'encre intérieur, comme le cadre imprimé d'une planche de flash. */
+.presentation__sheet::after {
+    content: "";
+    position: absolute;
+    inset: clamp(0.6rem, 1.6vw, 0.9rem);
+    border: 1px solid rgb(var(--rgb-ink) / 0.35);
+    pointer-events: none;
+}
+
+.presentation__sheet > * {
+    position: relative;
+}
+
+/*
+ * Clous plantés dans le haut de la feuille : un seul dessin SVG par clou (home.html.twig), dont l'origine (0, 0)
+ * est le trou. Trou, ombre et clou partagent ce repère, donc la tige entre toujours au centre du trou. Le clou,
+ * incliné, est rogné sous le trou (clipPath) : la pointe est dans le mur, seule la moitié haute dépasse.
+ * Le viewBox (-16 -38 40 68) place le trou à 40 % de la largeur et 55,9 % de la hauteur.
+ */
+.presentation__nail {
+    position: absolute;
+    top: clamp(1.4rem, 3vw, 1.8rem);
+    left: var(--x);
+    width: calc(var(--nail-length) * 40 / 62);
+    height: calc(var(--nail-length) * 68 / 62);
+    overflow: visible;
+    transform: translate(-40%, -55.9%);
+}
+
+.presentation__nail-crater {
+    fill: rgb(var(--rgb-graphite) / 0.5);
+}
+
+.presentation__nail-hole {
+    fill: var(--ink-950);
+}
+
+.presentation__nail-lip {
+    fill: none;
+    stroke: var(--ink-950);
+}
+
+.presentation__nail-shadow {
+    fill: rgb(var(--rgb-ink) / 0.35);
+}
+
+@media (min-width: 48rem) {
+    .presentation {
+        --tilt: -1.4deg;
+        --nail-length: 4rem;
+    }
+}
+
+/* Lettrine de manuscrit enluminé, au graphite : 5:1 sur le papier. */
+.presentation__body > p:first-of-type::first-letter {
+    float: left;
+    margin: 0.1em 0.12em 0 0;
+    color: var(--color-ornament);
+    font-family: var(--font-display);
+    font-size: 3.6em;
+    line-height: 0.8;
+}
+
+/*
+ * Scène 2, pilotée par le défilement (--p posé par scroll-scenes.js) ; sans script ou en mouvement réduit, --p vaut 1
+ * et la planche est clouée, immobile. La feuille tombe en se balançant (oscillation amortie), puis deux coups de
+ * marteau. Le titre utilise .ink-title (descent.css).
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .presentation__hang {
+        --drop: clamp(0, var(--p, 1) / 0.2, 1);
+        --settle: clamp(0, var(--p, 1) / 0.45, 1);
+
+        opacity: var(--drop);
+        translate: 0 calc((1 - var(--drop)) * -3rem);
+        rotate: calc(var(--tilt) + 7deg * (1 - var(--settle)) * cos(var(--settle) * 900deg));
+    }
+
+    /* Enfoncé au carré : la partie qui dépasse raccourcit vite puis s'arrête net, comme sous le marteau. */
+    .presentation__nail {
+        --in: clamp(0, (var(--p, 1) - var(--at)) / 0.12, 1);
+
+        opacity: min(1, calc(var(--in) * 4));
+    }
+
+    /* 62px = longueur du clou dans le repère du SVG : il recule de 35 % de sa longueur. */
+    .presentation__nail-body {
+        transform: translateY(calc((1 - var(--in) * var(--in)) * -0.35 * 62px));
+    }
+
+    /* Chaque mot passe du gris pâle à l'encre, quatre mots à la fois, dans l'ordre de lecture. */
+    .presentation__body.is-split .ink-word {
+        opacity: clamp(0.14, calc((var(--p, 1) * (var(--n) + 4) - var(--i)) / 4), 1);
+    }
+}

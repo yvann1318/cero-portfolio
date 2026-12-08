@@ -1,0 +1,118 @@
+{% extends 'layout/admin.html.twig' %}
+{% import 'components/admin/icon.html.twig' as ui %}
+
+{% block title %}Galerie — Administration{% endblock %}
+
+{% block admin_content %}
+    <header class="admin-page-header">
+        <h1>Galerie</h1>
+        <p>{{ activeImages|length }} {{ activeImages|length > 1 ? 'photos en ligne' : 'photo en ligne' }}.</p>
+    </header>
+
+    {% if uploadReport and uploadReport.errors %}
+        <div class="admin-alert" role="alert">
+            {{ uploadReport.errors|length > 1 ? 'Ces photos ont été refusées :' : 'Cette photo a été refusée :' }}
+            <ul>
+                {% for error in uploadReport.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    {% if uploadReport and uploadReport.added > 0 %}
+        <p class="admin-hint" role="status">{{ ui.icon('check') }} {{ uploadReport.added }} {{ uploadReport.added > 1 ? 'photos ajoutées' : 'photo ajoutée' }}.</p>
+    {% endif %}
+
+    <section class="admin-section" id="ajouter" aria-labelledby="ajouter-titre">
+        <h2 class="admin-section__title" id="ajouter-titre">Ajouter des photos</h2>
+
+        <form method="post" action="/admin/galerie/upload" enctype="multipart/form-data" data-upload-form>
+            <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+
+            <label class="dropzone" data-dropzone>
+                {{ ui.icon('upload') }}
+                <span class="dropzone__title">Choisir des photos</span>
+                <span class="admin-hint">Touche ici pour ouvrir tes photos, ou glisse-les dans ce cadre. JPG, PNG ou WebP, 8 Mo max. chacune.</span>
+                <input type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple required data-upload-input>
+            </label>
+
+            <ul class="upload-list" data-upload-list aria-live="polite"></ul>
+
+            <fieldset class="choice-group">
+                <legend class="choice-group__legend">Catégorie</legend>
+                <div class="choice-group__options">
+                    {% for category, label in categories %}
+                        <label class="choice choice--large">
+                            <input type="radio" name="category" value="{{ category }}" required data-upload-category>
+                            <span class="choice__label">{{ label }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            {# Sans JavaScript, toutes les sous-catégories sont proposées ; avec, seulement celles de la catégorie cochée. #}
+            <fieldset class="choice-group" data-upload-subcategories>
+                <legend class="choice-group__legend">Sous-catégorie</legend>
+                <p class="admin-hint" data-upload-subcategories-hint hidden>Choisis d'abord la catégorie.</p>
+                <div class="choice-group__options">
+                    {% for style in styles %}
+                        <label class="choice" data-category="{{ style.category }}">
+                            <input type="radio" name="style_id" value="{{ style.id }}" required>
+                            <span class="choice__label">{{ style.name }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn--primary btn--block" data-upload-submit>Envoyer les photos</button>
+        </form>
+    </section>
+
+    <section class="admin-section" aria-labelledby="en-ligne-titre">
+        <h2 class="admin-section__title" id="en-ligne-titre">
+            Photos en ligne <span class="admin-section__count">{{ activeImages|length }}</span>
+        </h2>
+        <p class="admin-hint">L'ordre ici est celui du site. Garde le doigt appuyé sur une photo puis fais-la glisser, ou utilise les flèches.</p>
+
+        <div
+            id="gallery-dnd-root"
+            data-images="{{ activeImages|json_encode }}"
+            data-csrf-token="{{ csrfToken }}"
+            data-reorder-url="/admin/galerie/reordonner"
+            data-delete-url="/admin/galerie/supprimer"
+            data-restore-url="/admin/galerie/restaurer"
+            data-category-url="/admin/galerie/categorie"
+            data-styles="{{ styles|json_encode }}"
+            data-categories="{{ categories|json_encode }}"
+        ></div>
+    </section>
+
+    <details class="admin-section admin-trash">
+        <summary>
+            <span>Corbeille <span class="admin-section__count">{{ trashedImages|length }}</span></span>
+        </summary>
+        <p class="admin-hint">Les photos de la corbeille ne sont plus visibles sur le site. Tu peux les remettre en ligne à tout moment.</p>
+
+        {% if trashedImages is empty %}
+            <p class="admin-empty">La corbeille est vide.</p>
+        {% else %}
+            <ul class="trash-grid" role="list">
+                {% for image in trashedImages %}
+                    <li class="trash-item">
+                        <img src="/uploads/{{ image.thumbFilename }}" alt="{{ image.altText }}" loading="lazy">
+                        <form method="post" action="/admin/galerie/restaurer">
+                            <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+                            <input type="hidden" name="id" value="{{ image.id }}">
+                            <button type="submit" class="btn btn--ghost">{{ ui.icon('restore') }} Remettre en ligne</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </details>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('/assets/admin/gallery-dnd/gallery-dnd.js') }}" defer></script>
+    <script src="{{ asset('/assets/js/admin-upload.js') }}" defer></script>
+{% endblock %}

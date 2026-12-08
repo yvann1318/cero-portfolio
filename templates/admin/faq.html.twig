@@ -1,0 +1,87 @@
+{% extends 'layout/admin.html.twig' %}
+{% import 'components/admin/icon.html.twig' as ui %}
+
+{% block title %}FAQ — Administration{% endblock %}
+
+{# Les macros ne voient pas les variables de la page : le jeton CSRF est passé en paramètre. #}
+{% macro action(token, path, item, label, class, direction, confirm) %}
+    <form method="post" action="{{ path }}" {% if confirm %}data-confirm="{{ confirm }}" data-confirm-label="{{ label }}"{% endif %}>
+        <input type="hidden" name="csrf_token" value="{{ token }}">
+        <input type="hidden" name="id" value="{{ item.id }}">
+        {% if direction %}<input type="hidden" name="direction" value="{{ direction }}">{% endif %}
+        <button type="submit" class="btn {{ class }}">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{% macro fields(prefix, item) %}
+    <div class="admin-field">
+        <label for="{{ prefix }}-question">Question</label>
+        <input type="text" id="{{ prefix }}-question" name="question" class="admin-input" value="{{ item ? item.question }}" required maxlength="255">
+    </div>
+    <div class="admin-field">
+        <label for="{{ prefix }}-answer">Réponse</label>
+        <textarea id="{{ prefix }}-answer" name="answer" class="admin-input" rows="5" required maxlength="5000">{{ item ? item.answer }}</textarea>
+    </div>
+{% endmacro %}
+
+{% block admin_content %}
+    {% import _self as faq %}
+
+    <header class="admin-page-header">
+        <h1>FAQ</h1>
+        <p>
+            Les questions s'affichent sur le site dans cet ordre, en cases à déplier.
+            <a href="/#faq" target="_blank" rel="noopener">Voir sur le site<span class="sr-only"> (nouvel onglet)</span></a>
+        </p>
+    </header>
+
+    <section class="admin-card" aria-labelledby="faq-add-title">
+        <h2 id="faq-add-title" class="admin-section__title">Ajouter une question</h2>
+        <form method="post" action="/admin/faq/ajouter" class="faq-form">
+            <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+            {{ faq.fields('faq-new', null) }}
+            <button type="submit" class="btn btn--primary">Ajouter la question</button>
+        </form>
+    </section>
+
+    <section class="admin-section" aria-labelledby="faq-list-title">
+        <h2 id="faq-list-title" class="admin-section__title">
+            Questions en ligne <span class="admin-section__count">{{ faqItems|length }}</span>
+        </h2>
+
+        {% if faqItems is empty %}
+            <p class="admin-empty">Aucune question pour le moment. Ajoute la première ci-dessus.</p>
+        {% else %}
+            <ol class="faq-admin-list" role="list">
+                {% for item in faqItems %}
+                    <li>
+                        <article class="admin-card">
+                            <h3 class="faq-admin__question">{{ item.question }}</h3>
+                            <p class="faq-admin__answer">{{ item.answer|nl2br }}</p>
+
+                            <details class="faq-admin__edit">
+                                <summary class="btn btn--ghost">Modifier</summary>
+                                <form method="post" action="/admin/faq/modifier" class="faq-form">
+                                    <input type="hidden" name="csrf_token" value="{{ csrfToken }}">
+                                    <input type="hidden" name="id" value="{{ item.id }}">
+                                    {{ faq.fields('faq-' ~ item.id, item) }}
+                                    <button type="submit" class="btn btn--primary">Enregistrer</button>
+                                </form>
+                            </details>
+
+                            <div class="admin-actions">
+                                {% if not loop.first %}
+                                    {{ faq.action(csrfToken, '/admin/faq/deplacer', item, 'Monter', 'btn--ghost', 'haut') }}
+                                {% endif %}
+                                {% if not loop.last %}
+                                    {{ faq.action(csrfToken, '/admin/faq/deplacer', item, 'Descendre', 'btn--ghost', 'bas') }}
+                                {% endif %}
+                                {{ faq.action(csrfToken, '/admin/faq/supprimer', item, 'Supprimer', 'btn--danger', null, 'Supprimer la question « ' ~ item.question ~ ' » ? Elle disparaîtra du site.') }}
+                            </div>
+                        </article>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% endif %}
+    </section>
+{% endblock %}

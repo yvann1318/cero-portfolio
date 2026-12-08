@@ -1,0 +1,13 @@
+{#
+    Créatures du tatoueur cachées derrière un bouton : au survol ou au focus clavier, elles surgissent sur les côtés
+    (creatures.css). Dessins détourés depuis ses planches : creature-rabbit, creature-doll-b. Décoratif.
+    Paramètres : left ou right (rabbit ou doll-b) ; hang: true pour une créature qui pend sous le bouton (en-tête).
+#}
+{% set ratios = {'rabbit': 1.0625, 'doll-b': 0.917} %}
+<span class="lure{{ hang|default(false) ? ' lure--hang' }}" aria-hidden="true">
+    {%- for side, name in {left: left|default(null), right: right|default(null)} -%}
+        {%- if name -%}
+            <span class="lure__creature lure__creature--{{ side }}" style="--ratio: {{ ratios[name] }}; background-image: url('{{ asset('/assets/images/creatures/creature-' ~ name ~ '.webp') }}')"></span>
+        {%- endif -%}
+    {%- endfor -%}
+</span>

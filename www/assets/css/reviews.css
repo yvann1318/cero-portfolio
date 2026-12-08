@@ -1,0 +1,200 @@
+.section--reviews {
+    max-width: var(--content-max);
+}
+
+/* Carrousel sur une seule ligne à toutes les tailles ; sur téléphone, la carte suivante dépasse (signe qu'on peut glisser). */
+.reviews {
+    display: grid;
+    grid-auto-columns: min(85%, 22rem);
+    grid-auto-flow: column;
+    gap: var(--space-sm);
+    margin: 0 calc(-1 * var(--space-md));
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+    overflow-x: auto;
+    list-style: none;
+    scroll-padding-inline: var(--space-md);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+
+.reviews:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: -2px;
+}
+
+/* Avec les flèches (JS actif), la barre de défilement devient superflue. */
+.reviews-carousel.is-enhanced .reviews {
+    scrollbar-width: none;
+}
+
+.reviews-carousel.is-enhanced .reviews::-webkit-scrollbar {
+    display: none;
+}
+
+.reviews__controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+.reviews__controls[hidden] {
+    display: none;
+}
+
+.reviews__arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgb(var(--rgb-bone) / 0.35);
+    border-radius: var(--radius-round);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.reviews__arrow:hover:not([aria-disabled="true"]) {
+    border-color: var(--color-ornament);
+    color: var(--color-link-hover);
+}
+
+.reviews__arrow:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+/* aria-disabled plutôt que disabled : le focus clavier reste sur la flèche en bout de course. */
+.reviews__arrow[aria-disabled="true"] {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.reviews__arrow-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.reviews__item {
+    display: flex;
+    scroll-snap-align: start;
+}
+
+/* Portée à .reviews : .review-card sert aussi à la modération dans l'admin, qui ne doit pas bouger. */
+.reviews .review-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: 100%;
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+}
+
+.review-card__mark {
+    position: absolute;
+    top: -0.3em;
+    left: var(--space-sm);
+    color: var(--color-ornament);
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    line-height: 1;
+}
+
+.reviews .review-card__body {
+    flex: 1;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.review-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-sm);
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--color-border);
+}
+
+.reviews .review-card__author {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-style: normal;
+    letter-spacing: 0.03em;
+}
+
+.review-card__date {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.reviews__empty {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.reviews__policy {
+    max-width: 60ch;
+    margin: 0 auto var(--space-md);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.reviews__actions {
+    margin: var(--space-md) 0 0;
+    text-align: center;
+}
+
+/* Tablette : 2 cartes visibles ; ordinateur : 3. Toujours sur une ligne. */
+@media (min-width: 48rem) {
+    .reviews {
+        grid-auto-columns: calc((100% - var(--space-md)) / 2);
+        gap: var(--space-md);
+        margin: 0;
+        padding: var(--space-md) 0 var(--space-xs);
+        scroll-padding-inline: 0;
+    }
+}
+
+@media (min-width: 64rem) {
+    .reviews {
+        grid-auto-columns: calc((100% - 2 * var(--space-md)) / 3);
+    }
+}
+
+/*
+ * Arrivée des avis : les cartes sont distribuées comme des cartes de tarot, de loin et de profil, puis se
+ * retournent face à nous l'une après l'autre (--p du carrousel, posé par scroll-scenes.js). Ensuite, c'est le
+ * visiteur qui les fait tourner (flèches, doigt) : le défilement de la page ne les déplace jamais.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .has-scroll-scenes .reviews-carousel.reveal {
+        animation: none;
+    }
+
+    .has-scroll-scenes .reviews {
+        perspective: 1000px;
+    }
+
+    /* Décalage plafonné à la 4e carte : celles hors de l'écran arrivent avec elle. */
+    .has-scroll-scenes .reviews__item {
+        --deal: clamp(0, var(--p, 0) * 1.6 - min(var(--k, 0), 3) * 0.2, 1);
+
+        opacity: var(--deal);
+        transform:
+            translateZ(calc((1 - var(--deal)) * -320px))
+            rotateY(calc((1 - var(--deal)) * -95deg))
+            rotateZ(calc((1 - var(--deal)) * -6deg));
+    }
+
+    /* Le guillemet s'imprime une fois la carte posée. */
+    .has-scroll-scenes .review-card__mark {
+        opacity: clamp(0, (var(--deal, 1) - 0.7) / 0.3, 1);
+        transform: scale(calc(0.4 + 0.6 * clamp(0, (var(--deal, 1) - 0.7) / 0.3, 1)));
+        transform-origin: left bottom;
+    }
+}
